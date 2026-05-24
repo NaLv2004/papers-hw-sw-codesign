@@ -1,0 +1,58 @@
+paper_id: 2026_fu_chatsva_bridging_sva_generation_for_hardware_verification_via_task_specific_llms
+title: "ChatSVA: Bridging SVA Generation for Hardware Verification via Task-Specific LLMs"
+authors:
+  - "Lik Tung Fu"
+  - "Jie Zhou"
+  - "Shaokai Ren"
+  - "Mengli Zhang"
+  - "Jia Xiong"
+  - "Hugo Jiang"
+  - "Nan Guan"
+  - "Xi Wang"
+  - "Jun Yang"
+institutions: []
+year: 2026
+date_found: 2026-05-24
+date_published_or_updated: 2026-04-15
+source: arXiv
+venue: arXiv
+url: https://arxiv.org/abs/2604.02811v2
+pdf_path: workspace/papers/pdf/2026_arXiv_Fu_ChatsvaBridgingSvaGenerationForHardwareVerificat.pdf
+supplement_path: ""
+doi: ""
+arxiv_id: "2604.02811"
+openreview_id: ""
+code_url: ""
+project_url: ""
+tags:
+  - EDA
+  - hardware-verification
+  - MLIR-CIRCT
+recommendation_level: A
+status: downloaded
+main_topic: EDA
+secondary_topics: []
+keywords:
+  - ChatSVA
+  - Bridging
+  - Generation
+  - Hardware
+  - Verification
+  - Task-Specific
+  - LLMs
+one_sentence_summary: "Functional verification consumes over 50% of the IC development lifecycle, where SystemVerilog Assertions (SVAs) are indispensable for formal property verification and enhanced simulation-based debugging"
+technical_core: "Functional verification consumes over 50% of the IC development lifecycle, where SystemVerilog Assertions (SVAs) are indispensable for formal property verification and enhanced simulation-based debugging. However, manual SVA authoring is la"
+what_is_discovered_or_generated: "Derived from title/abstract: ChatSVA: Bridging SVA Generation for Hardware Verification via Task-Specific LLMs"
+symbolic_or_proof_component: "Limited or indirect symbolic component."
+hardware_component: "Directly targets hardware/compiler/RTL/HLS flow."
+cim_pim_component: "No"
+communication_relevance: "Indirect, via algorithm discovery / compiler / hardware co-design methodology."
+why_relevant_to_user: "Relevant to the user focus on explainable algorithm discovery, verifiable generation, hardware-aware synthesis, or communication-transferable kernels."
+possible_research_use: "Can be used as a reference for theorem-guided synthesis, MLIR/CIRCT verification, RTL generation/verification, HLS, or hardware-aware algorithm search."
+limitations: "Needs deeper reading; current entry is based on metadata, abstract, and first-pass screening."
+related_existing_papers:
+  - ""
+duplicate_of: ""
+version_notes: "First-pass ingestion on 2026-05-24; arXiv version 2604.02811v2"
+download_status: "downloaded"
+legal_access_note: "Downloaded from arXiv via direct PDF access after retry."

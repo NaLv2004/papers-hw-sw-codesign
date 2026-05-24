@@ -1,0 +1,60 @@
+paper_id: 2026_ma_oprover_a_unified_framework_for_agentic_formal_theorem_proving
+title: "OProver: A Unified Framework for Agentic Formal Theorem Proving"
+authors:
+  - "David Ma"
+  - "Kaijing Ma"
+  - "Shawn Guo"
+  - "Yunfeng Shi"
+  - "Enduo Zhao"
+  - "Jiajun Shi"
+  - "Zhaoxiang Zhang"
+  - "Gavin Cheung"
+  - "Jiaheng Liu"
+  - "Zili Wang"
+institutions: []
+year: 2026
+date_found: 2026-05-24
+date_published_or_updated: 2026-05-17
+source: arXiv
+venue: arXiv
+url: https://arxiv.org/abs/2605.17283v1
+pdf_path: workspace/papers/pdf/2026_arXiv_Ma_OproverAUnifiedFrameworkForAgenticFormalTheoremP.pdf
+supplement_path: ""
+doi: ""
+arxiv_id: "2605.17283"
+openreview_id: ""
+code_url: ""
+project_url: ""
+tags:
+  - theorem-proving
+  - formal-methods
+  - neural-symbolic
+recommendation_level: S
+status: downloaded
+main_topic: theorem-proving
+secondary_topics: []
+keywords:
+  - OProver
+  - Unified
+  - Framework
+  - Agentic
+  - Formal
+  - Theorem
+  - Proving
+one_sentence_summary: "Recent progress in formal theorem proving has benefited from large-scale proof generation and verifier-aware training, but agentic proving is rarely integrated into prover training, appearing only at inference time"
+technical_core: "Recent progress in formal theorem proving has benefited from large-scale proof generation and verifier-aware training, but agentic proving is rarely integrated into prover training, appearing only at inference time. We present OProver, a un"
+what_is_discovered_or_generated: "Derived from title/abstract: OProver: A Unified Framework for Agentic Formal Theorem Proving"
+symbolic_or_proof_component: "Contains explicit proof/formal/specification signals."
+hardware_component: "No direct hardware component."
+cim_pim_component: "No"
+communication_relevance: "Indirect, via algorithm discovery / compiler / hardware co-design methodology."
+why_relevant_to_user: "Relevant to the user focus on explainable algorithm discovery, verifiable generation, hardware-aware synthesis, or communication-transferable kernels."
+possible_research_use: "Can be used as a reference for theorem-guided synthesis, MLIR/CIRCT verification, RTL generation/verification, HLS, or hardware-aware algorithm search."
+limitations: "Needs deeper reading; current entry is based on metadata, abstract, and first-pass screening."
+related_existing_papers:
+  - 2025_lin_goedel_prover_v2
+  - 2025_thakur_clever_verified_code_generation
+duplicate_of: ""
+version_notes: "First-pass ingestion on 2026-05-24; arXiv version 2605.17283v1"
+download_status: "downloaded"
+legal_access_note: "Downloaded from arXiv via direct PDF access after retry."

@@ -1,0 +1,52 @@
+paper_id: 2026_sharma_llm_driven_design_space_exploration_of_fpga_based_accelerators
+title: "LLM-Driven Design Space Exploration of FPGA-based Accelerators"
+authors:
+  - "Vinamra Sharma"
+  - "Xingjian Fu"
+  - "Jude Haris"
+  - "José Cano"
+institutions: []
+year: 2026
+date_found: 2026-05-24
+date_published_or_updated: 2026-05-07
+source: arXiv
+venue: arXiv
+url: https://arxiv.org/abs/2605.05920v1
+pdf_path: workspace/papers/pdf/2026_arXiv_Sharma_LlmDrivenDesignSpaceExplorationOfFpgaBasedAccele.pdf
+supplement_path: ""
+doi: ""
+arxiv_id: "2605.05920"
+openreview_id: ""
+code_url: ""
+project_url: ""
+tags:
+  - program-synthesis
+  - verified-generation
+  - formal-methods
+recommendation_level: A
+status: downloaded
+main_topic: program-synthesis
+secondary_topics: []
+keywords:
+  - LLM-Driven
+  - Design
+  - Space
+  - Exploration
+  - FPGA-based
+  - Accelerators
+one_sentence_summary: "Designing field-programmable gate array (FPGA)-based accelerators for modern artificial intelligence workloads requires navigating a large and complex hardware design space encompassing architectural parameters, dataflow strategies, and memory hierarchies, making the process time-consuming and resource-intensive"
+technical_core: "Designing field-programmable gate array (FPGA)-based accelerators for modern artificial intelligence workloads requires navigating a large and complex hardware design space encompassing architectural parameters, dataflow strategies, and mem"
+what_is_discovered_or_generated: "Derived from title/abstract: LLM-Driven Design Space Exploration of FPGA-based Accelerators"
+symbolic_or_proof_component: "Contains explicit proof/formal/specification signals."
+hardware_component: "No direct hardware component."
+cim_pim_component: "No"
+communication_relevance: "Indirect, via algorithm discovery / compiler / hardware co-design methodology."
+why_relevant_to_user: "Relevant to the user focus on explainable algorithm discovery, verifiable generation, hardware-aware synthesis, or communication-transferable kernels."
+possible_research_use: "Can be used as a reference for theorem-guided synthesis, MLIR/CIRCT verification, RTL generation/verification, HLS, or hardware-aware algorithm search."
+limitations: "Needs deeper reading; current entry is based on metadata, abstract, and first-pass screening."
+related_existing_papers:
+  - ""
+duplicate_of: ""
+version_notes: "First-pass ingestion on 2026-05-24; arXiv version 2605.05920v1"
+download_status: "downloaded"
+legal_access_note: "Downloaded from arXiv via direct PDF access after retry."

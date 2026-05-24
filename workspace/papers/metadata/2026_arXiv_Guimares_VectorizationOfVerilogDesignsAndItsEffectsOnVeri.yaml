@@ -1,0 +1,59 @@
+paper_id: 2026_guimares_vectorization_of_verilog_designs_and_its_effects_on_verification_and_synthesis
+title: "Vectorization of Verilog Designs and its Effects on Verification and Synthesis"
+authors:
+  - "Maria Fernanda Oliveira Guimarães"
+  - "Ulisses Rosa"
+  - "Ian Trudel"
+  - "João Victor Amorim Vieira"
+  - "Augusto Amaral Mafra"
+  - "Mirlaine Crepalde"
+  - "Fernando Magno Quintão Pereira"
+institutions: []
+year: 2026
+date_found: 2026-05-24
+date_published_or_updated: 2026-03-17
+source: arXiv
+venue: arXiv
+url: https://arxiv.org/abs/2603.17099v1
+pdf_path: workspace/papers/pdf/2026_arXiv_Guimares_VectorizationOfVerilogDesignsAndItsEffectsOnVeri.pdf
+supplement_path: ""
+doi: ""
+arxiv_id: "2603.17099"
+openreview_id: ""
+code_url: ""
+project_url: ""
+tags:
+  - theorem-proving
+  - formal-methods
+  - neural-symbolic
+recommendation_level: S
+status: downloaded
+main_topic: theorem-proving
+secondary_topics: []
+keywords:
+  - Vectorization
+  - Verilog
+  - Designs
+  - Effects
+  - Verification
+  - Synthesis
+one_sentence_summary: "Vectorization is a compiler optimization that replaces multiple operations on scalar values with a single operation on vector values"
+technical_core: "Vectorization is a compiler optimization that replaces multiple operations on scalar values with a single operation on vector values. Although common in traditional compilers such as rustc, clang, and gcc, vectorization is not common in the"
+what_is_discovered_or_generated: "Derived from title/abstract: Vectorization of Verilog Designs and its Effects on Verification and Synthesis"
+symbolic_or_proof_component: "Contains explicit proof/formal/specification signals."
+hardware_component: "No direct hardware component."
+cim_pim_component: "No"
+communication_relevance: "Indirect, via algorithm discovery / compiler / hardware co-design methodology."
+why_relevant_to_user: "Relevant to the user focus on explainable algorithm discovery, verifiable generation, hardware-aware synthesis, or communication-transferable kernels."
+possible_research_use: "Can be used as a reference for theorem-guided synthesis, MLIR/CIRCT verification, RTL generation/verification, HLS, or hardware-aware algorithm search."
+limitations: "Needs deeper reading; current entry is based on metadata, abstract, and first-pass screening."
+related_existing_papers:
+  - 2026_tucker_practical_formal_verification_mlir
+  - 2026_yin_cppl
+  - 2026_yin_pipertl
+  - 2025_lin_goedel_prover_v2
+  - 2025_thakur_clever_verified_code_generation
+duplicate_of: ""
+version_notes: "First-pass ingestion on 2026-05-24; arXiv version 2603.17099v1"
+download_status: "downloaded"
+legal_access_note: "Downloaded from arXiv via direct PDF access after retry."

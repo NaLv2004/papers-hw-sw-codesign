@@ -1,71 +1,41 @@
-\documentclass[12pt]{ctexart}
-\usepackage[a4paper,margin=1in]{geometry}
+\documentclass[11pt]{ctexart}
+\usepackage[a4paper,margin=0.85in]{geometry}
 \usepackage{hyperref}
 \usepackage{enumitem}
 \setlist[itemize]{leftmargin=1.5em}
-\setlist[enumerate]{leftmargin=1.8em}
-\title{每日文献简报：2026-05-24}
+\title{???????2026-05-24?????}
 \author{Codex Automation}
 \date{2026-05-24}
-
 \begin{document}
 \maketitle
-
-\section*{今日结论}
-今天是首轮建库。工作区已经初始化，并完成 8 个高价值条目的 metadata 入库、6 篇 S/A 级中文笔记、搜索日志、主题图谱、阅读队列和研究想法更新。由于当前 shell 环境无法连接远程服务器，官方 PDF 未能直接下载到本地，但所有条目均保留了官方链接、代码地址与访问说明。
-
-\section*{今日最值得关注的 8 项}
+\section*{????}
+??????????????? arXiv ???? 340?GitHub ???? 50?OpenReview ????? 3?????/benchmark ???? 4???????? 26????? PDF 26????????? 26?
+\section*{???????? 10 ?}
 \begin{enumerate}
-\item \textbf{Practical Formal Verification for MLIR Programs}\\
-最关键的新作。它把 MLIR 变换正确性纳入正式验证闭环，直接支撑未来的可验证编译和硬件生成系统。
-
-\item \textbf{Goedel-Prover-V2}\\
-证明生成中的 verifier-guided self-correction 很强，适合作为 theorem-guided algorithm discovery 的底座。
-
-\item \textbf{Program Synthesis via Test-Time Transduction}\\
-测试时输入进入搜索闭环，适合迁移到迭代规则发现和 corner-case 驱动综合。
-
-\item \textbf{CLEVER}\\
-高价值不在分数而在 benchmark 设计，为 verified generation 提供干净任务模板。
-
-\item \textbf{CPPL}\\
-把 LLM 硬件生成转换成受限 IR 生成问题，明显优于直接吐 Verilog。
-
-\item \textbf{PipeRTL}\\
-在 CIRCT 级 IR 上做 timing-aware pipeline optimization，说明编译器高层结构仍能承载重要硬件优化。
-
-\item \textbf{PRO-V}\\
-把静态分析和验证反馈送回 RTL verification agent，是少数不只是做文本生成的 LLM for EDA 工作。
-
-\item \textbf{PIM-FW}\\
-展示 PIM 数据流和 memory hierarchy 如何反向塑造计算流，对 message passing 与图推断映射有启发。
+\item Goedel-Prover-V2?Lean ????????????? proof-guided discovery ?????
+\item Practical Formal Verification for MLIR Programs?? MLIR ??????????????
+\item Natural Synthesis?? reasoning model + model checker ? reactive synthesis ??????????
+\item EquivFusion???????????? MLIR ??? equivalence checking?
+\item Program Synthesis via Test-Time Transduction???????????????????????
+\item CPPL??? DSL + CIRCT????????????????
+\item PipeRTL?? timing-aware pipeline optimization ??? IR ??
+\item VeriContest???? verifiable code generation benchmark?
+\item Certified Program Synthesis with a Multi-Modal Verifier????????formal spec ? proof?
+\item From LLM-Generated Conjectures to Lean Formalizations?????? formal certificate ???
 \end{enumerate}
-
-\section*{分方向判断}
-\textbf{算法发现与 neural-symbolic：} 今天最有价值的不是“直接发现新通信算法”，而是证明生成与可验证综合闭环正在变得可用。\\
-\textbf{程序综合与形式化验证：} 已经形成清晰骨架：proof/search、query/search、benchmark、compiler verification。\\
-\textbf{硬件生成与 EDA：} 高质量信号集中在 IR-first generation、compiler/verifier feedback、timing-aware optimization。\\
-\textbf{CIM/PIM：} 今日只有中等强度条目，真正从 primitive 反推算法的新作仍待继续搜索。\\
-\textbf{通信基带：} 今日未发现值得重点入库的新论文，不强行补充低价值条目。
-
-\section*{5 个可迁移研究想法}
+\section*{?????}
+\textbf{????? theorem proving?} verifier feedback ??????????????\\
+\textbf{????? verified generation?} benchmark?representation?verifier ?????????\\
+\textbf{EDA ??????} validation-first?IR-first?assertion/testbench generation ??? RTL ??????????\\
+\textbf{CIM/PIM ????} ??????????????/????????? primitive ?????????????
+\section*{5 ?????}
 \begin{itemize}
-\item 证明驱动的消息传递规则发现。
-\item Baseband-CLEVER：面向信号处理 kernel 的 verified generation benchmark。
-\item CPPL 风格的受限基带硬件 IR。
-\item MLIR 等价验证驱动的 baseband lowering。
-\item 面向迭代算法的 test-time transduction。
+\item verifier-guided detector/decoder rule search
+\item Baseband-CLEVER benchmark
+\item CPPL + PipeRTL + MLIR verification ????????
+\item EquivFusion + ATLAAS ??????
+\item QUBO / Ising / probabilistic computing ???? primitive ??????
 \end{itemize}
-
-\section*{明日计划}
-\begin{itemize}
-\item 保持高权重：proof-guided synthesis、theorem-guided program synthesis、MLIR equivalence、CIRCT verification、hardware IR generation、PIM compiler mapping。
-\item 降低宽泛检索：LLM for RTL、neural receiver、channel decoding。
-\item 新增组合：Lean signal processing、counterexample-guided detector synthesis、message passing formal verification、quantization correctness MLIR、CIM nonideality-aware algorithm discovery。
-\end{itemize}
-
-\section*{报告文件}
-Markdown: \texttt{workspace/daily\_reports/2026-05-24.md}\\
-LaTeX: \texttt{workspace/daily\_reports/2026-05-24.tex}
-
+\section*{????}
+??????? theorem proving + verifier feedback?certified synthesis?MLIR/CIRCT verification?assertion/testbench generation?hardware IR generation???? counterexample-guided detector synthesis?belief propagation formal verification?quantization correctness verification ?????
 \end{document}

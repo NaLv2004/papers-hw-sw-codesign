@@ -1,0 +1,54 @@
+paper_id: 2026_gao_atlaas_automatic_tensor_level_abstraction_of_accelerator_semantics
+title: "ATLAAS: Automatic Tensor-Level Abstraction of Accelerator Semantics"
+authors:
+  - "Ruijie Gao"
+  - "Haoran Jin"
+  - "Jirong Yang"
+  - "Nathaniel Bleier"
+institutions: []
+year: 2026
+date_found: 2026-05-24
+date_published_or_updated: 2026-04-15
+source: arXiv
+venue: arXiv
+url: https://arxiv.org/abs/2604.13523v1
+pdf_path: workspace/papers/pdf/2026_arXiv_Gao_AtlaasAutomaticTensorLevelAbstractionOfAccelerat.pdf
+supplement_path: ""
+doi: ""
+arxiv_id: "2604.13523"
+openreview_id: ""
+code_url: ""
+project_url: ""
+tags:
+  - theorem-proving
+  - formal-methods
+  - neural-symbolic
+recommendation_level: S
+status: downloaded
+main_topic: theorem-proving
+secondary_topics: []
+keywords:
+  - ATLAAS
+  - Automatic
+  - Tensor-Level
+  - Abstraction
+  - Accelerator
+  - Semantics
+one_sentence_summary: "Numerous tensor accelerator designs have been proposed, yet most lack well-documented ISAs and compiler backends, limiting evaluation to a handful of operators"
+technical_core: "Numerous tensor accelerator designs have been proposed, yet most lack well-documented ISAs and compiler backends, limiting evaluation to a handful of operators. Recent work has shown that given a tensor-level ISA specification, complete sof"
+what_is_discovered_or_generated: "Derived from title/abstract: ATLAAS: Automatic Tensor-Level Abstraction of Accelerator Semantics"
+symbolic_or_proof_component: "Contains explicit proof/formal/specification signals."
+hardware_component: "No direct hardware component."
+cim_pim_component: "No"
+communication_relevance: "Indirect, via algorithm discovery / compiler / hardware co-design methodology."
+why_relevant_to_user: "Relevant to the user focus on explainable algorithm discovery, verifiable generation, hardware-aware synthesis, or communication-transferable kernels."
+possible_research_use: "Can be used as a reference for theorem-guided synthesis, MLIR/CIRCT verification, RTL generation/verification, HLS, or hardware-aware algorithm search."
+limitations: "Needs deeper reading; current entry is based on metadata, abstract, and first-pass screening."
+related_existing_papers:
+  - 2026_tucker_practical_formal_verification_mlir
+  - 2026_yin_cppl
+  - 2026_yin_pipertl
+duplicate_of: ""
+version_notes: "First-pass ingestion on 2026-05-24; arXiv version 2604.13523v1"
+download_status: "downloaded"
+legal_access_note: "Downloaded from arXiv via direct PDF access after retry."

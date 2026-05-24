@@ -1,0 +1,54 @@
+paper_id: 2026_hashemi_performance_of_qubo_formulated_mimo_detection_under_hardware_precision_constrain
+title: "Performance of QUBO-Formulated MIMO Detection Under Hardware Precision Constraints"
+authors:
+  - "Seyedkhashayar Hashemi"
+  - "Elisabetta Valiante"
+  - "Ignacio Rozada"
+  - "Moslem Noori"
+institutions: []
+year: 2026
+date_found: 2026-05-24
+date_published_or_updated: 2026-05-12
+source: arXiv
+venue: arXiv
+url: https://arxiv.org/abs/2605.11626v1
+pdf_path: workspace/papers/pdf/2026_arXiv_Hashemi_PerformanceOfQuboFormulatedMimoDetectionUnderHar.pdf
+supplement_path: ""
+doi: ""
+arxiv_id: "2605.11626"
+openreview_id: ""
+code_url: ""
+project_url: ""
+tags:
+  - MIMO-detection
+  - hardware-algorithm-codesign
+  - baseband-benchmark
+recommendation_level: B
+status: downloaded
+main_topic: MIMO-detection
+secondary_topics: []
+keywords:
+  - Performance
+  - QUBO-Formulated
+  - MIMO
+  - Detection
+  - Under
+  - Hardware
+  - Precision
+  - Constraints
+one_sentence_summary: "The evolution of multiple-input, multiple-output (MIMO) systems requires the efficient detection algorithms to overcome the exponential computational complexity of optimal maximum likelihood detection"
+technical_core: "The evolution of multiple-input, multiple-output (MIMO) systems requires the efficient detection algorithms to overcome the exponential computational complexity of optimal maximum likelihood detection. Reformulating MIMO detection as a quad"
+what_is_discovered_or_generated: "Derived from title/abstract: Performance of QUBO-Formulated MIMO Detection Under Hardware Precision Constraints"
+symbolic_or_proof_component: "Limited or indirect symbolic component."
+hardware_component: "Directly targets hardware/compiler/RTL/HLS flow."
+cim_pim_component: "No"
+communication_relevance: "Potential transfer to detector/decoder/baseband kernels."
+why_relevant_to_user: "Relevant to the user focus on explainable algorithm discovery, verifiable generation, hardware-aware synthesis, or communication-transferable kernels."
+possible_research_use: "Can be used as a reference for theorem-guided synthesis, MLIR/CIRCT verification, RTL generation/verification, HLS, or hardware-aware algorithm search."
+limitations: "Needs deeper reading; current entry is based on metadata, abstract, and first-pass screening."
+related_existing_papers:
+  - ""
+duplicate_of: ""
+version_notes: "First-pass ingestion on 2026-05-24; arXiv version 2605.11626v1"
+download_status: "downloaded"
+legal_access_note: "Downloaded from arXiv via direct PDF access after retry."

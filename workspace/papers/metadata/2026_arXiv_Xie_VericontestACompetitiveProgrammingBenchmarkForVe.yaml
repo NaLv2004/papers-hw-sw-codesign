@@ -1,0 +1,56 @@
+paper_id: 2026_xie_vericontest_a_competitive_programming_benchmark_for_verifiable_code_generation
+title: "VeriContest: A Competitive-Programming Benchmark for Verifiable Code Generation"
+authors:
+  - "Zichen Xie"
+  - "Mrigank Pawagi"
+  - "Yuxin Liu"
+  - "Aaditi Rai"
+  - "Lize Shao"
+  - "John Berberian"
+  - "Sicong Che"
+  - "Wenxi Wang"
+institutions: []
+year: 2026
+date_found: 2026-05-24
+date_published_or_updated: 2026-05-08
+source: arXiv
+venue: arXiv
+url: https://arxiv.org/abs/2605.08553v1
+pdf_path: workspace/papers/pdf/2026_arXiv_Xie_VericontestACompetitiveProgrammingBenchmarkForVe.pdf
+supplement_path: ""
+doi: ""
+arxiv_id: "2605.08553"
+openreview_id: ""
+code_url: ""
+project_url: ""
+tags:
+  - theorem-proving
+  - formal-methods
+  - neural-symbolic
+recommendation_level: S
+status: downloaded
+main_topic: theorem-proving
+secondary_topics: []
+keywords:
+  - VeriContest
+  - Competitive-Programming
+  - Benchmark
+  - Verifiable
+  - Code
+  - Generation
+one_sentence_summary: "Large language models can generate useful code from natural language, but their outputs come without correctness guarantees"
+technical_core: "Large language models can generate useful code from natural language, but their outputs come without correctness guarantees. Verifiable code generation offers a path beyond testing by requiring models to produce not only executable code, bu"
+what_is_discovered_or_generated: "Derived from title/abstract: VeriContest: A Competitive-Programming Benchmark for Verifiable Code Generation"
+symbolic_or_proof_component: "Contains explicit proof/formal/specification signals."
+hardware_component: "No direct hardware component."
+cim_pim_component: "No"
+communication_relevance: "Indirect, via algorithm discovery / compiler / hardware co-design methodology."
+why_relevant_to_user: "Relevant to the user focus on explainable algorithm discovery, verifiable generation, hardware-aware synthesis, or communication-transferable kernels."
+possible_research_use: "Can be used as a reference for theorem-guided synthesis, MLIR/CIRCT verification, RTL generation/verification, HLS, or hardware-aware algorithm search."
+limitations: "Needs deeper reading; current entry is based on metadata, abstract, and first-pass screening."
+related_existing_papers:
+  - ""
+duplicate_of: ""
+version_notes: "First-pass ingestion on 2026-05-24; arXiv version 2605.08553v1"
+download_status: "downloaded"
+legal_access_note: "Downloaded from arXiv via direct PDF access after retry."

@@ -1,0 +1,52 @@
+paper_id: 2026_kan_interaction_tree_semantics_for_risc_v_bridging_compiler_and_hardware_verificatio
+title: "Interaction Tree Semantics for RISC-V: Bridging Compiler and Hardware Verification"
+authors:
+  - "Shuanglong Kan"
+  - "Sebastian Ertel"
+institutions: []
+year: 2026
+date_found: 2026-05-24
+date_published_or_updated: 2026-05-06
+source: arXiv
+venue: arXiv
+url: https://arxiv.org/abs/2605.04933v1
+pdf_path: workspace/papers/pdf/2026_arXiv_Kan_InteractionTreeSemanticsForRiscVBridgingCompiler.pdf
+supplement_path: ""
+doi: ""
+arxiv_id: "2605.04933"
+openreview_id: ""
+code_url: ""
+project_url: ""
+tags:
+  - theorem-proving
+  - formal-methods
+  - neural-symbolic
+recommendation_level: S
+status: downloaded
+main_topic: theorem-proving
+secondary_topics: []
+keywords:
+  - Interaction
+  - Tree
+  - Semantics
+  - RISC-V
+  - Bridging
+  - Compiler
+  - Hardware
+  - Verification
+one_sentence_summary: "The Instruction Set Architecture (ISA) is the contract between compilers and processors; proving this contract formally demands cross-level connection to existing mechanized compilers and hardware implementations"
+technical_core: "The Instruction Set Architecture (ISA) is the contract between compilers and processors; proving this contract formally demands cross-level connection to existing mechanized compilers and hardware implementations. As an open, modular ISA ga"
+what_is_discovered_or_generated: "Derived from title/abstract: Interaction Tree Semantics for RISC-V: Bridging Compiler and Hardware Verification"
+symbolic_or_proof_component: "Contains explicit proof/formal/specification signals."
+hardware_component: "No direct hardware component."
+cim_pim_component: "No"
+communication_relevance: "Indirect, via algorithm discovery / compiler / hardware co-design methodology."
+why_relevant_to_user: "Relevant to the user focus on explainable algorithm discovery, verifiable generation, hardware-aware synthesis, or communication-transferable kernels."
+possible_research_use: "Can be used as a reference for theorem-guided synthesis, MLIR/CIRCT verification, RTL generation/verification, HLS, or hardware-aware algorithm search."
+limitations: "Needs deeper reading; current entry is based on metadata, abstract, and first-pass screening."
+related_existing_papers:
+  - ""
+duplicate_of: ""
+version_notes: "First-pass ingestion on 2026-05-24; arXiv version 2605.04933v1"
+download_status: "downloaded"
+legal_access_note: "Downloaded from arXiv via direct PDF access after retry."

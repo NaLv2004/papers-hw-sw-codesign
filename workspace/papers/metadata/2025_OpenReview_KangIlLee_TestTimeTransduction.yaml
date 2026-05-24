@@ -1,55 +1,53 @@
-paper_id: 2025_lee_program_synthesis_test_time_transduction
-title: Program Synthesis via Test-Time Transduction
+paper_id: 2025_lee_program_synthesis_via_test_time_transduction
+title: "Program Synthesis via Test-Time Transduction"
 authors:
-  - Kang-il Lee
-  - Jahyun Koo
-  - Seunghyun Yoon
-  - Minbeom Kim
-  - Hyukhun Koh
-  - Dongryeol Lee
-  - Kyomin Jung
+  - "Kang-il Lee"
+  - "Jahyun Koo"
+  - "Seunghyun Yoon"
+  - "Minbeom Kim"
+  - "Hyukhun Koh"
+  - "Dongryeol Lee"
+  - "Kyomin Jung"
 institutions: []
 year: 2025
 date_found: 2026-05-24
-date_published_or_updated: 2025-09-22
+date_published_or_updated: 2025-10-21
 source: arXiv
-venue: OpenReview 2026 submission
-url: https://arxiv.org/abs/2509.17393
-pdf_path: ""
+venue: arXiv
+url: https://arxiv.org/abs/2509.17393v3
+pdf_path: workspace/papers/pdf/2025_arXiv_Lee_ProgramSynthesisViaTestTimeTransduction.pdf
 supplement_path: ""
 doi: ""
 arxiv_id: "2509.17393"
-openreview_id: YJx8AofTF5
-code_url: https://github.com/klee972/SYNTRA
+openreview_id: ""
+code_url: ""
 project_url: ""
 tags:
   - program-synthesis
   - verified-generation
-  - LLM-agent
+  - formal-methods
 recommendation_level: A
-status: skimmed
+status: downloaded
 main_topic: program-synthesis
-secondary_topics:
-  - verified-generation
+secondary_topics: []
 keywords:
-  - transduction
-  - active learning
-  - finite hypothesis class
-  - robustness
-one_sentence_summary: 把测试输入显式纳入综合过程，用少量查询逐步删去不一致程序假设，提升程序综合稳健性。
-technical_core: 基于有限假设类输出等价性的主动查询 + greedy maximin 选点 + LLM 输出预测
-what_is_discovered_or_generated: 生成满足规范的程序，同时利用测试时输入缩小程序空间。
-symbolic_or_proof_component: 无定理证明，但有离散假设空间与一致性约束。
-hardware_component: 无直接硬件组件。
-cim_pim_component: 无。
-communication_relevance: 适合迁移到迭代规则搜索、消息传递更新式发现和硬件友好 kernel 综合。
-why_relevant_to_user: 它不是纯自然语言 codegen，而是把“测试时结构信息”变成搜索信号，适合扩展到 detector/decoder rule synthesis。
-possible_research_use: 对通信算法构造输入族和性能约束，用 test-time transduction 缩小可行迭代器空间。
-limitations: 正确性依赖测试时查询和假设类设计；尚未提供形式化证明级保证。
+  - Program
+  - Synthesis
+  - Test-Time
+  - Transduction
+one_sentence_summary: "We introduce transductive program synthesis, a new formulation of the program synthesis task that explicitly leverages test inputs during synthesis"
+technical_core: "We introduce transductive program synthesis, a new formulation of the program synthesis task that explicitly leverages test inputs during synthesis. While prior approaches to program synthesis--whether based on natural language descriptions"
+what_is_discovered_or_generated: "Derived from title/abstract: Program Synthesis via Test-Time Transduction"
+symbolic_or_proof_component: "Contains explicit proof/formal/specification signals."
+hardware_component: "No direct hardware component."
+cim_pim_component: "No"
+communication_relevance: "Indirect, via algorithm discovery / compiler / hardware co-design methodology."
+why_relevant_to_user: "Relevant to the user focus on explainable algorithm discovery, verifiable generation, hardware-aware synthesis, or communication-transferable kernels."
+possible_research_use: "Can be used as a reference for theorem-guided synthesis, MLIR/CIRCT verification, RTL generation/verification, HLS, or hardware-aware algorithm search."
+limitations: "Needs deeper reading; current entry is based on metadata, abstract, and first-pass screening."
 related_existing_papers:
-  - 2025_thakur_clever_verified_code_generation
-  - 2026_tucker_practical_formal_verification_mlir
+  - ""
 duplicate_of: ""
-version_notes: arXiv preprint with OpenReview forum and public code.
-download_status: PDF not downloaded: environment network restricted
-legal_access_note: Official arXiv/OpenReview pages accessible via browsing only in this environment.
+version_notes: "First-pass ingestion on 2026-05-24; arXiv version 2509.17393v3"
+download_status: "downloaded"
+legal_access_note: "Downloaded from arXiv via direct PDF access after retry."

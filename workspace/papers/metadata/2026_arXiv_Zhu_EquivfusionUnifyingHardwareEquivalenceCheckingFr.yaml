@@ -1,0 +1,59 @@
+paper_id: 2026_zhu_equivfusion_unifying_hardware_equivalence_checking_from_algorithms_to_netlists_v
+title: "EquivFusion: Unifying Hardware Equivalence Checking from Algorithms to Netlists via MLIR"
+authors:
+  - "Jiaying Zhu"
+  - "Baoqi Zhang"
+  - "Mengxia Tao"
+  - "Kezhi Li"
+  - "Hao Yan"
+  - "Qiang Xu"
+  - "Min Li"
+institutions: []
+year: 2026
+date_found: 2026-05-24
+date_published_or_updated: 2026-04-17
+source: arXiv
+venue: arXiv
+url: https://arxiv.org/abs/2604.16571v1
+pdf_path: workspace/papers/pdf/2026_arXiv_Zhu_EquivfusionUnifyingHardwareEquivalenceCheckingFr.pdf
+supplement_path: ""
+doi: ""
+arxiv_id: "2604.16571"
+openreview_id: ""
+code_url: ""
+project_url: ""
+tags:
+  - EDA
+  - hardware-verification
+  - MLIR-CIRCT
+recommendation_level: A
+status: downloaded
+main_topic: EDA
+secondary_topics: []
+keywords:
+  - EquivFusion
+  - Unifying
+  - Hardware
+  - Equivalence
+  - Checking
+  - from
+  - Algorithms
+  - Netlists
+one_sentence_summary: "Ensuring functional consistency between high-level algorithmic models and low-level hardware implementations is a critical challenge, particularly as modern design flows increasingly span heterogeneous abstractions--from deep learning frameworks to hardware netlists"
+technical_core: "Ensuring functional consistency between high-level algorithmic models and low-level hardware implementations is a critical challenge, particularly as modern design flows increasingly span heterogeneous abstractions--from deep learning frame"
+what_is_discovered_or_generated: "Derived from title/abstract: EquivFusion: Unifying Hardware Equivalence Checking from Algorithms to Netlists via MLIR"
+symbolic_or_proof_component: "Limited or indirect symbolic component."
+hardware_component: "Directly targets hardware/compiler/RTL/HLS flow."
+cim_pim_component: "No"
+communication_relevance: "Indirect, via algorithm discovery / compiler / hardware co-design methodology."
+why_relevant_to_user: "Relevant to the user focus on explainable algorithm discovery, verifiable generation, hardware-aware synthesis, or communication-transferable kernels."
+possible_research_use: "Can be used as a reference for theorem-guided synthesis, MLIR/CIRCT verification, RTL generation/verification, HLS, or hardware-aware algorithm search."
+limitations: "Needs deeper reading; current entry is based on metadata, abstract, and first-pass screening."
+related_existing_papers:
+  - 2026_tucker_practical_formal_verification_mlir
+  - 2026_yin_cppl
+  - 2026_yin_pipertl
+duplicate_of: ""
+version_notes: "First-pass ingestion on 2026-05-24; arXiv version 2604.16571v1"
+download_status: "downloaded"
+legal_access_note: "Downloaded from arXiv via direct PDF access after retry."
