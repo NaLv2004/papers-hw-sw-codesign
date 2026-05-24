@@ -1,0 +1,56 @@
+paper_id: 2026_wang_event_b_agent_towards_llm_agent_for_formal_model_synthesis_and_repair
+title: "Event-B Agent: Towards LLM Agent for Formal Model Synthesis and Repair"
+authors:
+  - "Hongshu Wang"
+  - "Xinyue Zuo"
+  - "Yuhan Sun"
+  - "Qin Li"
+  - "Yamine Ait Ameur"
+  - "Jin Song Dong"
+institutions: []
+year: 2026
+date_found: 2026-05-24
+date_published_or_updated: 2026-05-17
+source: arXiv
+venue: arXiv
+url: https://arxiv.org/abs/2605.17475v1
+pdf_path: workspace/papers/pdf/2026_arXiv_Wang_EventBAgentTowardsLlmAgentForFormalModelSynthesi.pdf
+supplement_path: ""
+doi: ""
+arxiv_id: "2605.17475"
+openreview_id: ""
+code_url: ""
+project_url: ""
+tags:
+  - theorem-proving
+  - formal-methods
+  - neural-symbolic
+recommendation_level: S
+status: downloaded
+main_topic: theorem-proving
+secondary_topics: []
+keywords:
+  - Event-B
+  - Agent
+  - Towards
+  - Formal
+  - Model
+  - Synthesis
+  - Repair
+one_sentence_summary: "Building software that is correct by construction is a long-standing goal in software engineering, as it ensures reliability during design and development rather than after deployment"
+technical_core: "Building software that is correct by construction is a long-standing goal in software engineering, as it ensures reliability during design and development rather than after deployment. Formal methods realize this vision by enabling the expr"
+what_is_discovered_or_generated: "Derived from title/abstract: Event-B Agent: Towards LLM Agent for Formal Model Synthesis and Repair"
+symbolic_or_proof_component: "Contains explicit proof/formal/specification signals."
+hardware_component: "No direct hardware component."
+cim_pim_component: "No"
+communication_relevance: "Indirect, via algorithm discovery / compiler / hardware co-design methodology."
+why_relevant_to_user: "Relevant to the user focus on explainable algorithm discovery, verifiable generation, hardware-aware synthesis, or communication-transferable kernels."
+possible_research_use: "Can be used as a reference for theorem-guided synthesis, MLIR/CIRCT verification, RTL generation/verification, HLS, or hardware-aware algorithm search."
+limitations: "Needs deeper reading; current entry is based on metadata, abstract, and first-pass screening."
+related_existing_papers:
+  - 2025_lin_goedel_prover_v2
+  - 2025_thakur_clever_verified_code_generation
+duplicate_of: ""
+version_notes: "First-pass ingestion on 2026-05-24; arXiv version 2605.17475v1"
+download_status: "downloaded"
+legal_access_note: "Downloaded from arXiv via direct PDF access after retry."

@@ -1,0 +1,57 @@
+paper_id: 2026_feng_certified_program_synthesis_with_a_multi_modal_verifier
+title: "Certified Program Synthesis with a Multi-Modal Verifier"
+authors:
+  - "Yueyang Feng"
+  - "Dipesh Kafle"
+  - "Vladimir Gladshtein"
+  - "Vitaly Kurin"
+  - "George Pîrlea"
+  - "Qiyuan Zhao"
+  - "Peter Müller"
+  - "Ilya Sergey"
+institutions: []
+year: 2026
+date_found: 2026-05-24
+date_published_or_updated: 2026-04-17
+source: arXiv
+venue: arXiv
+url: https://arxiv.org/abs/2604.16584v1
+pdf_path: workspace/papers/pdf/2026_arXiv_Feng_CertifiedProgramSynthesisWithAMultiModalVerifier.pdf
+supplement_path: ""
+doi: ""
+arxiv_id: "2604.16584"
+openreview_id: ""
+code_url: ""
+project_url: ""
+tags:
+  - theorem-proving
+  - formal-methods
+  - neural-symbolic
+recommendation_level: S
+status: downloaded
+main_topic: theorem-proving
+secondary_topics: []
+keywords:
+  - Certified
+  - Program
+  - Synthesis
+  - with
+  - Multi-Modal
+  - Verifier
+one_sentence_summary: "Certified program synthesis (aka vericoding) is the process of automatically generating a program, its formal specification, and a machine-checkable proof of their alignment from a natural-language description"
+technical_core: "Certified program synthesis (aka vericoding) is the process of automatically generating a program, its formal specification, and a machine-checkable proof of their alignment from a natural-language description. Two challenges make vericodin"
+what_is_discovered_or_generated: "Derived from title/abstract: Certified Program Synthesis with a Multi-Modal Verifier"
+symbolic_or_proof_component: "Contains explicit proof/formal/specification signals."
+hardware_component: "No direct hardware component."
+cim_pim_component: "No"
+communication_relevance: "Indirect, via algorithm discovery / compiler / hardware co-design methodology."
+why_relevant_to_user: "Relevant to the user focus on explainable algorithm discovery, verifiable generation, hardware-aware synthesis, or communication-transferable kernels."
+possible_research_use: "Can be used as a reference for theorem-guided synthesis, MLIR/CIRCT verification, RTL generation/verification, HLS, or hardware-aware algorithm search."
+limitations: "Needs deeper reading; current entry is based on metadata, abstract, and first-pass screening."
+related_existing_papers:
+  - 2025_lin_goedel_prover_v2
+  - 2025_thakur_clever_verified_code_generation
+duplicate_of: ""
+version_notes: "First-pass ingestion on 2026-05-24; arXiv version 2604.16584v1"
+download_status: "downloaded"
+legal_access_note: "Downloaded from arXiv via direct PDF access after retry."

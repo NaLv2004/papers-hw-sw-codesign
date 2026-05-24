@@ -1,0 +1,56 @@
+paper_id: 2026_zuo_from_llm_generated_conjectures_to_lean_formalizations_automated_polynomial_inequ
+title: "From LLM-Generated Conjectures to Lean Formalizations: Automated Polynomial Inequality Proving via Sum-of-Squares Certificates"
+authors:
+  - "Ruobing Zuo"
+  - "Hanrui Zhao"
+  - "Gaolei He"
+  - "Zhengfeng Yang"
+  - "Jianlin Wang"
+institutions: []
+year: 2026
+date_found: 2026-05-24
+date_published_or_updated: 2026-05-14
+source: arXiv
+venue: arXiv
+url: https://arxiv.org/abs/2605.15445v1
+pdf_path: workspace/papers/pdf/2026_arXiv_Zuo_FromLlmGeneratedConjecturesToLeanFormalizationsA.pdf
+supplement_path: ""
+doi: ""
+arxiv_id: "2605.15445"
+openreview_id: ""
+code_url: ""
+project_url: ""
+tags:
+  - theorem-proving
+  - formal-methods
+  - neural-symbolic
+recommendation_level: S
+status: downloaded
+main_topic: theorem-proving
+secondary_topics: []
+keywords:
+  - From
+  - LLM-Generated
+  - Conjectures
+  - Lean
+  - Formalizations
+  - Automated
+  - Polynomial
+  - Inequality
+one_sentence_summary: "Automated proving of polynomial inequalities is a fundamental challenge in automated mathematical reasoning, where rich algebraic structure and a rapidly growing certificate search space hinder scalability"
+technical_core: "Automated proving of polynomial inequalities is a fundamental challenge in automated mathematical reasoning, where rich algebraic structure and a rapidly growing certificate search space hinder scalability. Purely symbolic approaches provid"
+what_is_discovered_or_generated: "Derived from title/abstract: From LLM-Generated Conjectures to Lean Formalizations: Automated Polynomial Inequality Proving via Sum-of-Squares Certificates"
+symbolic_or_proof_component: "Contains explicit proof/formal/specification signals."
+hardware_component: "No direct hardware component."
+cim_pim_component: "No"
+communication_relevance: "Indirect, via algorithm discovery / compiler / hardware co-design methodology."
+why_relevant_to_user: "Relevant to the user focus on explainable algorithm discovery, verifiable generation, hardware-aware synthesis, or communication-transferable kernels."
+possible_research_use: "Can be used as a reference for theorem-guided synthesis, MLIR/CIRCT verification, RTL generation/verification, HLS, or hardware-aware algorithm search."
+limitations: "Needs deeper reading; current entry is based on metadata, abstract, and first-pass screening."
+related_existing_papers:
+  - 2025_lin_goedel_prover_v2
+  - 2025_thakur_clever_verified_code_generation
+duplicate_of: ""
+version_notes: "First-pass ingestion on 2026-05-24; arXiv version 2605.15445v1"
+download_status: "downloaded"
+legal_access_note: "Downloaded from arXiv via direct PDF access after retry."

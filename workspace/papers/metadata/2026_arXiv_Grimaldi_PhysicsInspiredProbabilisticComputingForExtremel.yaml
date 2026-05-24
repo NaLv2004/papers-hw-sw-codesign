@@ -1,0 +1,61 @@
+paper_id: 2026_grimaldi_physics_inspired_probabilistic_computing_for_extremely_large_scale_mimo_detectio
+title: "Physics-Inspired Probabilistic Computing for Extremely Large-Scale MIMO Detection in Future 6G Wireless Systems"
+authors:
+  - "Andrea Grimaldi"
+  - "Christian Duffee"
+  - "Eleonora Raimondo"
+  - "Edoardo Piccolo"
+  - "Deborah Volpe"
+  - "Filip B. Maciejewski"
+  - "Mario Carpentieri"
+  - "Massimo Chiappini"
+  - "Pedram Khalili Amiri"
+  - "Davide Venturelli"
+  - "Giovanni Finocchio"
+institutions: []
+year: 2026
+date_found: 2026-05-24
+date_published_or_updated: 2026-05-11
+source: arXiv
+venue: arXiv
+url: https://arxiv.org/abs/2605.07884v2
+pdf_path: workspace/papers/pdf/2026_arXiv_Grimaldi_PhysicsInspiredProbabilisticComputingForExtremel.pdf
+supplement_path: ""
+doi: ""
+arxiv_id: "2605.07884"
+openreview_id: ""
+code_url: ""
+project_url: ""
+tags:
+  - MIMO-detection
+  - hardware-algorithm-codesign
+  - baseband-benchmark
+recommendation_level: B
+status: downloaded
+main_topic: MIMO-detection
+secondary_topics: []
+keywords:
+  - Physics-Inspired
+  - Probabilistic
+  - Computing
+  - Extremely
+  - Large-Scale
+  - MIMO
+  - Detection
+  - Future
+one_sentence_summary: "Extremely large-scale multiple-input multiple-output (XL-MIMO) architectures are a key enabler of forthcoming 6G wireless communication networks by allowing high data rates through massive spatial multiplexing"
+technical_core: "Extremely large-scale multiple-input multiple-output (XL-MIMO) architectures are a key enabler of forthcoming 6G wireless communication networks by allowing high data rates through massive spatial multiplexing. Here, we approach these probl"
+what_is_discovered_or_generated: "Derived from title/abstract: Physics-Inspired Probabilistic Computing for Extremely Large-Scale MIMO Detection in Future 6G Wireless Systems"
+symbolic_or_proof_component: "Limited or indirect symbolic component."
+hardware_component: "Directly targets hardware/compiler/RTL/HLS flow."
+cim_pim_component: "No"
+communication_relevance: "Potential transfer to detector/decoder/baseband kernels."
+why_relevant_to_user: "Relevant to the user focus on explainable algorithm discovery, verifiable generation, hardware-aware synthesis, or communication-transferable kernels."
+possible_research_use: "Can be used as a reference for theorem-guided synthesis, MLIR/CIRCT verification, RTL generation/verification, HLS, or hardware-aware algorithm search."
+limitations: "Needs deeper reading; current entry is based on metadata, abstract, and first-pass screening."
+related_existing_papers:
+  - ""
+duplicate_of: ""
+version_notes: "First-pass ingestion on 2026-05-24; arXiv version 2605.07884v2"
+download_status: "downloaded"
+legal_access_note: "Downloaded from arXiv via direct PDF access after retry."

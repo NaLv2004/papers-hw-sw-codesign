@@ -1,0 +1,57 @@
+paper_id: 2026_schmitt_natural_synthesis_outperforming_reactive_synthesis_tools_with_large_reasoning_mo
+title: "Natural Synthesis: Outperforming Reactive Synthesis Tools with Large Reasoning Models"
+authors:
+  - "Frederik Schmitt"
+  - "Matthias Cosler"
+  - "Niklas Metzger"
+  - "Julian Siber"
+  - "Vladimir Krsmanovic"
+  - "Mohamed Ghanem"
+  - "Bernd Finkbeiner"
+institutions: []
+year: 2026
+date_found: 2026-05-24
+date_published_or_updated: 2026-05-14
+source: arXiv
+venue: arXiv
+url: https://arxiv.org/abs/2605.15131v1
+pdf_path: workspace/papers/pdf/2026_arXiv_Schmitt_NaturalSynthesisOutperformingReactiveSynthesisTo.pdf
+supplement_path: ""
+doi: ""
+arxiv_id: "2605.15131"
+openreview_id: ""
+code_url: ""
+project_url: ""
+tags:
+  - theorem-proving
+  - formal-methods
+  - neural-symbolic
+recommendation_level: S
+status: downloaded
+main_topic: theorem-proving
+secondary_topics: []
+keywords:
+  - Natural
+  - Synthesis
+  - Outperforming
+  - Reactive
+  - Tools
+  - with
+  - Large
+  - Reasoning
+one_sentence_summary: "Reactive synthesis, the problem of automatically constructing a hardware circuit from a logical specification, is a long-standing challenge in formal verification"
+technical_core: "Reactive synthesis, the problem of automatically constructing a hardware circuit from a logical specification, is a long-standing challenge in formal verification. It is elusive for two reasons: It is algorithmically hard, and writing forma"
+what_is_discovered_or_generated: "Derived from title/abstract: Natural Synthesis: Outperforming Reactive Synthesis Tools with Large Reasoning Models"
+symbolic_or_proof_component: "Contains explicit proof/formal/specification signals."
+hardware_component: "No direct hardware component."
+cim_pim_component: "No"
+communication_relevance: "Indirect, via algorithm discovery / compiler / hardware co-design methodology."
+why_relevant_to_user: "Relevant to the user focus on explainable algorithm discovery, verifiable generation, hardware-aware synthesis, or communication-transferable kernels."
+possible_research_use: "Can be used as a reference for theorem-guided synthesis, MLIR/CIRCT verification, RTL generation/verification, HLS, or hardware-aware algorithm search."
+limitations: "Needs deeper reading; current entry is based on metadata, abstract, and first-pass screening."
+related_existing_papers:
+  - ""
+duplicate_of: ""
+version_notes: "First-pass ingestion on 2026-05-24; arXiv version 2605.15131v1"
+download_status: "downloaded"
+legal_access_note: "Downloaded from arXiv via direct PDF access after retry."

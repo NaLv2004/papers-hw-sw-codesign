@@ -1,0 +1,59 @@
+paper_id: 2026_wu_qimeng_codev_sva_training_specialized_llms_for_hardware_assertion_generation_via
+title: "QiMeng-CodeV-SVA: Training Specialized LLMs for Hardware Assertion Generation via RTL-Grounded Bidirectional Data Synthesis"
+authors:
+  - "Yutong Wu"
+  - "Chenrui Cao"
+  - "Pengwei Jin"
+  - "Di Huang"
+  - "Rui Zhang"
+  - "Xishan Zhang"
+  - "Zidong Du"
+  - "Qi Guo"
+  - "Xing Hu"
+institutions: []
+year: 2026
+date_found: 2026-05-24
+date_published_or_updated: 2026-03-15
+source: arXiv
+venue: arXiv
+url: https://arxiv.org/abs/2603.14239v1
+pdf_path: workspace/papers/pdf/2026_arXiv_Wu_QimengCodevSvaTrainingSpecializedLlmsForHardware.pdf
+supplement_path: ""
+doi: ""
+arxiv_id: "2603.14239"
+openreview_id: ""
+code_url: ""
+project_url: ""
+tags:
+  - program-synthesis
+  - verified-generation
+  - formal-methods
+recommendation_level: A
+status: downloaded
+main_topic: program-synthesis
+secondary_topics: []
+keywords:
+  - QiMeng-CodeV-SVA
+  - Training
+  - Specialized
+  - LLMs
+  - Hardware
+  - Assertion
+  - Generation
+  - RTL-Grounded
+one_sentence_summary: "SystemVerilog Assertions (SVAs) are crucial for hardware verification"
+technical_core: "SystemVerilog Assertions (SVAs) are crucial for hardware verification. Recent studies leverage general-purpose LLMs to translate natural language properties to SVAs (NL2SVA), but they perform poorly due to limited data. We propose a data sy"
+what_is_discovered_or_generated: "Derived from title/abstract: QiMeng-CodeV-SVA: Training Specialized LLMs for Hardware Assertion Generation via RTL-Grounded Bidirectional Data Synthesis"
+symbolic_or_proof_component: "Contains explicit proof/formal/specification signals."
+hardware_component: "No direct hardware component."
+cim_pim_component: "No"
+communication_relevance: "Indirect, via algorithm discovery / compiler / hardware co-design methodology."
+why_relevant_to_user: "Relevant to the user focus on explainable algorithm discovery, verifiable generation, hardware-aware synthesis, or communication-transferable kernels."
+possible_research_use: "Can be used as a reference for theorem-guided synthesis, MLIR/CIRCT verification, RTL generation/verification, HLS, or hardware-aware algorithm search."
+limitations: "Needs deeper reading; current entry is based on metadata, abstract, and first-pass screening."
+related_existing_papers:
+  - ""
+duplicate_of: ""
+version_notes: "First-pass ingestion on 2026-05-24; arXiv version 2603.14239v1"
+download_status: "downloaded"
+legal_access_note: "Downloaded from arXiv via direct PDF access after retry."

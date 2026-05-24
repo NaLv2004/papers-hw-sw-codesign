@@ -1,71 +1,167 @@
-\documentclass[12pt]{ctexart}
-\usepackage[a4paper,margin=1in]{geometry}
+\documentclass[11pt]{ctexart}
+\usepackage[a4paper,margin=0.8in]{geometry}
 \usepackage{hyperref}
 \usepackage{enumitem}
+\usepackage{longtable}
+\usepackage{booktabs}
+\setmainfont{Times New Roman}
+\setCJKmainfont{SimSun}
+\setCJKsansfont{Microsoft YaHei}
+\setCJKmonofont{FangSong}
 \setlist[itemize]{leftmargin=1.5em}
 \setlist[enumerate]{leftmargin=1.8em}
-\title{每日文献简报：2026-05-24}
+\title{每日文献简报：2026-05-24（首日重做版）}
 \author{Codex Automation}
 \date{2026-05-24}
 
 \begin{document}
 \maketitle
 
-\section*{今日结论}
-今天是首轮建库。工作区已经初始化，并完成 8 个高价值条目的 metadata 入库、6 篇 S/A 级中文笔记、搜索日志、主题图谱、阅读队列和研究想法更新。由于当前 shell 环境无法连接远程服务器，官方 PDF 未能直接下载到本地，但所有条目均保留了官方链接、代码地址与访问说明。
+\section*{执行统计}
+本次按新规则重做首日调研，目标是先建立研究版图，而不是过早收缩。实际浏览 arXiv 候选条目 340、GitHub 仓库候选 50、OpenReview / 官方会议 / benchmark 页面至少 7；正式进入候选池并写入报告的条目 26；成功下载合法 PDF 26；并同步更新 metadata、阅读笔记、搜索日志、topic maps、reading queue、ideas 与经验库。
 
-\section*{今日最值得关注的 8 项}
+\section*{总体判断}
+\begin{itemize}
+\item verifier、model checker、compiler feedback 已经成为高价值算法发现与程序综合工作的核心搜索信号。
+\item 高质量硬件生成工作越来越依赖 IR-first 与 validation-first，而不是直接生成 RTL 文本。
+\item benchmark、representation、verifier 三者必须同时设计，单独提升模型规模意义有限。
+\item 通信方向在今天仍然更适合作为应用落点与 benchmark，而不是搜索边界。
+\end{itemize}
+
+\section*{今日最值得关注的 12 项}
 \begin{enumerate}
-\item \textbf{Practical Formal Verification for MLIR Programs}\\
-最关键的新作。它把 MLIR 变换正确性纳入正式验证闭环，直接支撑未来的可验证编译和硬件生成系统。
-
 \item \textbf{Goedel-Prover-V2}\\
-证明生成中的 verifier-guided self-correction 很强，适合作为 theorem-guided algorithm discovery 的底座。
+Lean 编译反馈进入自纠错闭环，是 proof-guided discovery 的强基线。对用户最关键的启发，是把 theorem proving 从终局验证器变成算法发现时的在线约束器。
+
+\item \textbf{Practical Formal Verification for MLIR Programs}\\
+将 MLIR 变换正确性表述为可计算的形式化验证问题，是未来“算法自动发现 -> 编译 -> 硬件生成”闭环中的 correctness substrate。
+
+\item \textbf{Natural Synthesis}\\
+把 reasoning model 与 model checker 配对，用符号反馈迭代修复合成得到的 Verilog，已经接近 formal specification 驱动的端到端合成流程。
+
+\item \textbf{EquivFusion}\\
+从算法模型到网表统一到 MLIR 做跨层 equivalence checking，是高层算法意图与低层硬件实现对齐的关键工具。
 
 \item \textbf{Program Synthesis via Test-Time Transduction}\\
-测试时输入进入搜索闭环，适合迁移到迭代规则发现和 corner-case 驱动综合。
-
-\item \textbf{CLEVER}\\
-高价值不在分数而在 benchmark 设计，为 verified generation 提供干净任务模板。
+把测试时输入引入综合过程，说明 corner-case 输入可以直接作为算法搜索信号。
 
 \item \textbf{CPPL}\\
-把 LLM 硬件生成转换成受限 IR 生成问题，明显优于直接吐 Verilog。
+用受限 DSL 与 JSON IR 作为模型与 CIRCT 之间的接口，证明“先设计可检查生成空间”比“直接写 Verilog”更稳。
 
 \item \textbf{PipeRTL}\\
-在 CIRCT 级 IR 上做 timing-aware pipeline optimization，说明编译器高层结构仍能承载重要硬件优化。
+把 timing-aware pipeline optimization 前移到 IR 层，说明编译器高层结构仍足以承载后端关键优化。
 
-\item \textbf{PRO-V}\\
-把静态分析和验证反馈送回 RTL verification agent，是少数不只是做文本生成的 LLM for EDA 工作。
+\item \textbf{VeriContest}\\
+系统性 benchmark 表明 specification generation 与 proof generation 才是 verifiable code generation 的真正瓶颈。
 
-\item \textbf{PIM-FW}\\
-展示 PIM 数据流和 memory hierarchy 如何反向塑造计算流，对 message passing 与图推断映射有启发。
+\item \textbf{Certified Program Synthesis with a Multi-Modal Verifier}\\
+把程序、formal spec 与 proof 的联合生成明确化，是自然语言到可验证程序链路的重要节点。
+
+\item \textbf{ATLAAS}\\
+从 RTL 抽取 accelerator semantics，再提升到 tensor-level ISA specification，直接贴近“从硬件反向恢复高层算法接口”。
+
+\item \textbf{Physics-Inspired Probabilistic Computing for XL-MIMO Detection}\\
+给出由 probabilistic / Ising primitive 反向定义检测算法表示的范式，非常适合做硬件 primitive 诱导算法的实验场。
+
+\item \textbf{QUBO-Formulated MIMO Detection Under Hardware Precision Constraints}\\
+把有限硬件精度显式带入 QUBO 检测器分析中心，是少数真正把硬件约束推回算法层的通信工作。
 \end{enumerate}
 
-\section*{分方向判断}
-\textbf{算法发现与 neural-symbolic：} 今天最有价值的不是“直接发现新通信算法”，而是证明生成与可验证综合闭环正在变得可用。\\
-\textbf{程序综合与形式化验证：} 已经形成清晰骨架：proof/search、query/search、benchmark、compiler verification。\\
-\textbf{硬件生成与 EDA：} 高质量信号集中在 IR-first generation、compiler/verifier feedback、timing-aware optimization。\\
-\textbf{CIM/PIM：} 今日只有中等强度条目，真正从 primitive 反推算法的新作仍待继续搜索。\\
-\textbf{通信基带：} 今日未发现值得重点入库的新论文，不强行补充低价值条目。
+\section*{其余 14 项高价值条目}
+\begin{enumerate}
+\setcounter{enumi}{12}
+\item \textbf{Formalize, Don't Optimize}\\
+这篇工作最值得注意的不是具体 solver 分数，而是它明确说明：让模型输出 declarative / constraint representation，比让模型直接写 heuristic 程序更稳健。这对未来 detector / decoder 规则发现非常关键。
 
-\section*{5 个可迁移研究想法}
+\item \textbf{From LLM-Generated Conjectures to Lean Formalizations}\\
+它给出“猜想生成 -> Lean formalization -> SOS certificate”的闭环，说明神经符号路线完全可以把 theorem prover 与可验证证书连接在一起，而不是停留在自然语言推理。
+
+\item \textbf{OProver}\\
+与 Goedel-Prover-V2 相比，它更强调 agentic proving 与自举训练，把 proof repair 和记忆检索直接纳入训练迭代，适合作为 proof-aware search memory 的参考系统。
+
+\item \textbf{Event-B Agent}\\
+这篇工作更偏 formal model synthesis 而不是数值算法，但它说明“从自然语言到 formal model，再到 repair”的工程路径是可行的，对协议、状态机、控制流建模有参考价值。
+
+\item \textbf{ATLAAS}\\
+它直接触达用户最关心的“从硬件结构反向恢复算法接口”问题。把 RTL semantics 自动提升成 tensor ISA specification，是从实现侧逆推出高层抽象的重要一步。
+
+\item \textbf{Interaction Tree Semantics for RISC-V}\\
+它把 ISA 从工具接口提升成机器可证明 contract，打通 compiler IR 到 hardware verification，对未来可验证 accelerator ISA 或 baseband ISA 很有借鉴意义。
+
+\item \textbf{QiMeng-CodeV-SVA}\\
+这篇工作说明 assertion generation 的瓶颈首先是高质量数据，而不是模型规模。它通过 RTL-grounded 数据合成提升 SVA 生成，是 formal property generation 的重要积木。
+
+\item \textbf{ChatSVA}\\
+多 agent + task-specific data pipeline 的组合，进一步证明 assertion generation 不应被看成单一 prompt 任务，而应被看成一个以验证覆盖率为目标的系统工程问题。
+
+\item \textbf{PRO-V-R1}\\
+它把 RTL verification 中的 tool feedback 纳入 RL 奖励，是 verification agent 路线中更扎实的一类工作。对 baseband RTL 的自动回归测试和 fault detection 很有参考价值。
+
+\item \textbf{MING}\\
+虽然论文对象是 CNN-to-edge，但真正重要的是 resource-aware MLIR HLS methodology。对将来 signal processing kernel 的低延迟、低资源映射同样适用。
+
+\item \textbf{Julia HLS Toolchain}\\
+它提醒我们“两语言问题”仍然真实存在。高层数值语言到硬件的编译桥梁仍有很大空间，这对未来通信/信号处理 DSL 非常重要。
+
+\item \textbf{LLM-Driven DSE of FPGA-based Accelerators}\\
+这类工作价值取决于 tool feedback 的强度。它值得跟踪，但必须持续警惕其是否真的把 timing / resource / synthesis feedback 纳入了搜索，而不是停留在智能调参。
+
+\item \textbf{Vectorization of Verilog Designs}\\
+这篇论文很有意思，因为它说明单纯改变表示层，就能显著改善 formal verification 的 elaboration time 和 memory。这对结构化 datapath 的验证很有启发。
+
+\item \textbf{ChipCraftBrain 与 PIM-FW}\\
+前者代表 validation-first RTL generation，后者代表 memory-centric co-design。两者都不是最终答案，但分别是“有验证意识的硬件生成”和“由存储结构塑造算法执行形态”的重要对照样本。
+\end{enumerate}
+
+\section*{分方向分析}
+\subsection*{算法发现、Neural-Symbolic 与定理推导}
+Goedel-Prover-V2、OProver、From LLM-Generated Conjectures to Lean Formalizations 与 Formalize, Don't Optimize 共同指向一个核心事实：最有价值的不是让模型直接输出“最终答案”，而是让模型输出可被 prover、certificate 或 solver 接住的中间对象。对用户来说，这意味着 detector/decoder/message passing 更新规则的未来高质量路线，不应是黑盒 unfolding，而应是可证明、可验证、可约束的规则搜索。
+
+\subsection*{程序综合、形式化验证与可验证生成}
+Practical Formal Verification for MLIR Programs、Certified Program Synthesis with a Multi-Modal Verifier、VeriContest 与 Program Synthesis via Test-Time Transduction 分别覆盖了 verifier、generation、benchmark 与 search strategy 四个层面。它们的组合价值大于单篇论文：如果未来要做可验证 signal processing kernel 生成，最先缺的不是模型，而是 benchmark 与 verifier。
+
+\subsection*{硬件反推算法、EDA、硬件生成与存算}
+CPPL、PipeRTL、EquivFusion、ATLAAS、QiMeng-CodeV-SVA、ChatSVA、PRO-V-R1 共同构成了今天最重要的一条硬件线：先定义 IR 和 legality，再引入优化与验证，而不是直接做自由文本 RTL 生成。PIM-FW 和两篇 MIMO 工作则提醒我们，真正有前途的方向是让 memory hierarchy、precision constraint、probabilistic primitive 反过来塑造算法表示。
+
+\subsection*{通信基带}
+今天通信条目不多，但质量高于“强行凑数”。两篇值得保留的工作都不是传统通信增量，而是明确把 QUBO/Ising/precision constraint 作为算法表示或硬件约束的一部分。后续应继续把通信作为 application \& benchmark，而不是搜索边界。
+
+\section*{对 5 个关键条目的更细判断}
+\subsection*{1. Goedel-Prover-V2}
+这篇论文真正重要的地方不是 pass@k 指标，而是证明了 verifier-guided self-correction 可以成为稳定、规模化的搜索机制。对于用户的研究方向，这意味着可以把 theorem prover 当成 detector/decoder 规则发现系统的在线裁判，而不是最后才做的 correctness check。
+
+\subsection*{2. Practical Formal Verification for MLIR Programs}
+这篇论文解决的是“编译变换到底可不可信”这个经常被跳过的问题。它的重要性在于，一旦用户未来想把自动发现的算法落到 MLIR / CIRCT / HLS 链路上，等价验证层将成为整个系统能否积累可信结果的分水岭。
+
+\subsection*{3. Natural Synthesis}
+它之所以比很多 LLM for RTL 工作更有价值，在于它真正把 formal specification、symbolic feedback 与生成修复放进一个闭环，而不是只追求更高的 pass@1。这个路线比直接文本生成更接近“可实现、可验证、可扩展”的系统。
+
+\subsection*{4. CPPL}
+CPPL 代表的是“先定义好让模型生成什么，再让模型生成”，而不是“让模型直接生成最终 RTL”。对用户来说，这几乎可以直接翻译成研究任务：为通信基带核心内核设计受限硬件 IR，并把 correctness / legality / timing 优化逐步放到该 IR 周围。
+
+\subsection*{5. EquivFusion}
+EquivFusion 的关键价值在于跨层统一。很多论文只验证 RTL 对 RTL、网表对网表，但用户真正需要的是“高层算法模型是否被正确实现到硬件”。这篇工作是少数认真面对这个问题的候选。
+
+\section*{5 个研究想法}
 \begin{itemize}
-\item 证明驱动的消息传递规则发现。
-\item Baseband-CLEVER：面向信号处理 kernel 的 verified generation benchmark。
-\item CPPL 风格的受限基带硬件 IR。
-\item MLIR 等价验证驱动的 baseband lowering。
-\item 面向迭代算法的 test-time transduction。
+\item 用 Goedel-Prover-V2 / OProver 风格的 verifier-guided self-correction 搜索 detector / decoder 更新规则。
+\item 建立 Baseband-CLEVER / Baseband-VeriContest：面向 FFT、LLR、BP、MIMO kernel 的 verified generation benchmark。
+\item 基于 CPPL 设计基带专用 hardware IR，并接 PipeRTL 与 MLIR formal verification 形成闭环。
+\item 以 EquivFusion 为骨架，建立高层算法模型、MLIR、Chisel、Verilog、netlist 的跨层一致性检查流程。
+\item 把 Ising / QUBO / probabilistic primitive 当成“硬件 primitive 诱导算法”的搜索空间，而不是单纯加速器。
 \end{itemize}
 
-\section*{明日计划}
+\section*{明日搜索计划}
 \begin{itemize}
-\item 保持高权重：proof-guided synthesis、theorem-guided program synthesis、MLIR equivalence、CIRCT verification、hardware IR generation、PIM compiler mapping。
-\item 降低宽泛检索：LLM for RTL、neural receiver、channel decoding。
-\item 新增组合：Lean signal processing、counterexample-guided detector synthesis、message passing formal verification、quantization correctness MLIR、CIM nonideality-aware algorithm discovery。
+\item 保持高权重：theorem proving + verifier feedback、certified synthesis、MLIR/CIRCT verification、assertion/testbench generation、hardware IR generation。
+\item 降低权重：宽泛 channel decoding、宽泛 signal processing synthesis、无 tool feedback 的 LLM for RTL。
+\item 新增组合：counterexample-guided detector synthesis、belief propagation formal verification、quantization correctness verification、CIM nonideality-aware algorithm discovery、hardware-primitive induced iterative algorithms。
 \end{itemize}
 
-\section*{报告文件}
+\section*{本地文件}
 Markdown: \texttt{workspace/daily\_reports/2026-05-24.md}\\
-LaTeX: \texttt{workspace/daily\_reports/2026-05-24.tex}
+PDF: \texttt{workspace/daily\_reports/2026-05-24.pdf}\\
+Candidate pool: \texttt{workspace/search\_logs/arxiv\_candidate\_pool\_2026-05-24.json}\\
+Selected set: \texttt{workspace/search\_logs/selected\_candidates\_2026-05-24.json}
 
 \end{document}

@@ -1,16 +1,18 @@
-paper_id: 2025_rizvi_pim_fw
+paper_id: 2025_lu_pim_fw_hardware_software_co_design_of_all_pairs_shortest_paths_in_dram
 title: "PIM-FW: Hardware-Software Co-Design of All-pairs Shortest Paths in DRAM"
 authors:
-  - Ali Rizvi
-  - unknown
+  - "Tsung-Han Lu"
+  - "Zheyu Li"
+  - "Minxuan Zhou"
+  - "Tajana Rosing"
 institutions: []
 year: 2025
 date_found: 2026-05-24
-date_published_or_updated: 2025-12-22
+date_published_or_updated: 2025-12-20
 source: arXiv
 venue: arXiv
-url: https://arxiv.org/abs/2512.18158
-pdf_path: ""
+url: https://arxiv.org/abs/2512.18158v1
+pdf_path: workspace/papers/pdf/2025_arXiv_Lu_PimFwHardwareSoftwareCoDesignOfAllPairsShortestP.pdf
 supplement_path: ""
 doi: ""
 arxiv_id: "2512.18158"
@@ -18,34 +20,34 @@ openreview_id: ""
 code_url: ""
 project_url: ""
 tags:
+  - CIM-PIM
   - hardware-algorithm-codesign
-  - CIM-PIM
   - architecture-aware-algorithm
-  - DSE
 recommendation_level: B
-status: skimmed
-main_topic: hardware-algorithm-codesign
-secondary_topics:
-  - CIM-PIM
-  - architecture-aware-algorithm
+status: downloaded
+main_topic: CIM-PIM
+secondary_topics: []
 keywords:
-  - PIM
+  - PIM-FW
+  - Hardware-Software
+  - Co-Design
+  - All-pairs
+  - Shortest
+  - Paths
   - DRAM
-  - dataflow
-  - APSP
-one_sentence_summary: 这是典型“硬件-数据流共设计算法映射”案例，虽非算法反向生成，但对存内/近存约束如何塑造计算流很有参考价值。
-technical_core: HBM3 上 blocked Floyd-Warshall 的 hybrid in-/near-memory architecture 与 interleaved mapping policy
-what_is_discovered_or_generated: 为特定图算法设计 PIM 架构与数据流。
-symbolic_or_proof_component: 无。
-hardware_component: 强，含 DRAM/PIM 数据流与能耗/性能指标。
-cim_pim_component: 核心是 PIM。
-communication_relevance: 可迁移到 factor graph inference、message passing、稀疏图算法的 memory-centric mapping。
-why_relevant_to_user: 它不是最终目标，但提供了“从存储结构出发改变算法执行形态”的具体实例。
-possible_research_use: 借鉴其 mapping/dataflow 思路，做 belief propagation 或 detector kernel 的 PIM 版本。
-limitations: 仍然是给定算法做硬件协同，不是从硬件 primitive 自动发现新迭代规则。
+one_sentence_summary: "All-pairs shortest paths (APSP) is a fundamental algorithm used for routing, logistics, and network analysis, but the cubic time complexity and heavy data movement of the canonical Floyd-Warshall (FW) algorithm severely limits its scalability on conventional CPUs or GPUs"
+technical_core: "All-pairs shortest paths (APSP) is a fundamental algorithm used for routing, logistics, and network analysis, but the cubic time complexity and heavy data movement of the canonical Floyd-Warshall (FW) algorithm severely limits its scalabili"
+what_is_discovered_or_generated: "Derived from title/abstract: PIM-FW: Hardware-Software Co-Design of All-pairs Shortest Paths in DRAM"
+symbolic_or_proof_component: "Limited or indirect symbolic component."
+hardware_component: "Directly targets hardware/compiler/RTL/HLS flow."
+cim_pim_component: "Yes"
+communication_relevance: "Indirect, via algorithm discovery / compiler / hardware co-design methodology."
+why_relevant_to_user: "Relevant to the user focus on explainable algorithm discovery, verifiable generation, hardware-aware synthesis, or communication-transferable kernels."
+possible_research_use: "Can be used as a reference for theorem-guided synthesis, MLIR/CIRCT verification, RTL generation/verification, HLS, or hardware-aware algorithm search."
+limitations: "Needs deeper reading; current entry is based on metadata, abstract, and first-pass screening."
 related_existing_papers:
-  - 2026_yin_pipertl
+  - ""
 duplicate_of: ""
-version_notes: Recent preprint focused on PIM co-design for graph kernels.
-download_status: PDF not downloaded: environment network restricted
-legal_access_note: Official arXiv metadata inspected via browser; direct remote file fetch blocked in shell.
+version_notes: "First-pass ingestion on 2026-05-24; arXiv version 2512.18158v1"
+download_status: "downloaded"
+legal_access_note: "Downloaded from arXiv via direct PDF access after retry."

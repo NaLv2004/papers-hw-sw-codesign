@@ -1,0 +1,467 @@
+[
+  {
+    "id": "2508.03613v1",
+    "title": "Goedel-Prover-V2: Scaling Formal Theorem Proving with Scaffolded Data Synthesis and Self-Correction",
+    "summary": "We introduce Goedel-Prover-V2, a series of open-source language models that set a new state-of-the-art in automated theorem proving. Built on the standard expert iteration and reinforcement learning pipeline, our approach incorporates three key innovations: (1) Scaffolded data synthesis: We generate synthetic tasks of increasing difficulty to train the model to master increasingly complex theorems; (2) Verifier-guided self-correction: We enable the model to iteratively revise its proofs by leveraging feedback from the Lean compiler; (3) Model averaging: We merge model checkpoints to mitigate the decrease in model output diversity in later stages of training. Our small model, Goedel-Prover-V2-8B, reaches 84.6% pass@32 on MiniF2F and outperforms DeepSeek-Prover-V2-671B under the same metric, despite being 80X smaller. Our flagship model, Goedel-Prover-V2-32B, achieves 88.1% on MiniF2F at pass@32 in standard mode and 90.4% in self-correction mode, outperforming prior SOTA by a large margin. Additionally, our flagship model solves 86 problems on PutnamBench at pass@184, securing the first place among open-source models on the leaderboard, surpassing DeepSeek-Prover-V2-671B's record of solving 47 problems by pass@1024 with a significantly smaller model size and compute budget. At the time of its release (July-August 2025), Goedel-Prover-V2 achieves the strongest overall performance among all open-source theorem provers. It also ranks among the top-performing models--including closed-source systems with publicly reported performance--under a constrained test-time compute budget. Our models, code, and data are released at https://github.com/Goedel-LM/Goedel-Prover-V2.",
+    "authors": [
+      "Yong Lin",
+      "Shange Tang",
+      "Bohan Lyu",
+      "Ziran Yang",
+      "Jui-Hui Chung",
+      "Haoyu Zhao",
+      "Lai Jiang",
+      "Yihan Geng",
+      "Jiawei Ge",
+      "Jingruo Sun",
+      "Jiayun Wu",
+      "Jiri Gesi",
+      "Ximing Lu",
+      "David Acuna",
+      "Kaiyu Yang",
+      "Hongzhou Lin",
+      "Yejin Choi",
+      "Danqi Chen",
+      "Sanjeev Arora",
+      "Chi Jin"
+    ],
+    "updated": "2025-08-05T16:28:22Z",
+    "published": "2025-08-05T16:28:22Z",
+    "pdf": "https://arxiv.org/pdf/2508.03613v1.pdf",
+    "abs": "https://arxiv.org/abs/2508.03613v1"
+  },
+  {
+    "id": "2605.01124v1",
+    "title": "Practical Formal Verification for MLIR Programs",
+    "summary": "Optimizing compilers have become a cornerstone for high-performance program generation in research and industry. Optimizations, including those implemented manually by a user and those target-specific and non-target-specific, are used to transform programs to achieve good performance. Although these optimizations are necessary for performance, assessing their correctness has remained a major challenge; the risk of incorrect code being deployed increases with unproven optimization flows. In this work, we target the formal verification of correctness of a transformed program by computing whether a pair of programs are semantically equivalent, one being a transformed version of the other. We restrict the class of programs supported to enable a hybrid concrete-symbolic interpretation approach to equivalence, which in turn is mostly agnostic to how the programs are implemented (syntax, schedule, storage, etc.). This approach can show equivalence in linear time with respect to the operations executed by the programs. We develop a verifier for a meaningful subset of MLIR, and report on the verification of the AMD MLIR-AIR and MLIR-AIE toolchains, as well as the standard mlir-opt on hundreds of benchmarks variants.",
+    "authors": [
+      "Emily Tucker",
+      "Louis-Noël Pouchet",
+      "Erika Hunhoff",
+      "Stephen Neuendorffer",
+      "Erwei Wang"
+    ],
+    "updated": "2026-05-01T21:51:21Z",
+    "published": "2026-05-01T21:51:21Z",
+    "pdf": "https://arxiv.org/pdf/2605.01124v1.pdf",
+    "abs": "https://arxiv.org/abs/2605.01124v1"
+  },
+  {
+    "id": "2605.15131v1",
+    "title": "Natural Synthesis: Outperforming Reactive Synthesis Tools with Large Reasoning Models",
+    "summary": "Reactive synthesis, the problem of automatically constructing a hardware circuit from a logical specification, is a long-standing challenge in formal verification. It is elusive for two reasons: It is algorithmically hard, and writing formal specifications by hand is notoriously difficult. In this paper, we tackle both sides of the problem. For the algorithmic side, we present a neuro-symbolic approach to reactive synthesis that couples large reasoning models with model checkers to iteratively repair a synthesized Verilog implementation via sound symbolic feedback. Our approach solves more benchmarks than the best dedicated tools in the annual synthesis competition and extends to constructing parameterized systems, a problem known to be undecidable. On the specification side, we introduce an autoformalization step that shifts the specification task from temporal logic to natural language by introducing a hand-authored dataset of natural-language specifications for evaluation. We demonstrate performance comparable to that of starting from formal specifications, establishing natural synthesis as a viable end-to-end workflow.",
+    "authors": [
+      "Frederik Schmitt",
+      "Matthias Cosler",
+      "Niklas Metzger",
+      "Julian Siber",
+      "Vladimir Krsmanovic",
+      "Mohamed Ghanem",
+      "Bernd Finkbeiner"
+    ],
+    "updated": "2026-05-14T17:39:58Z",
+    "published": "2026-05-14T17:39:58Z",
+    "pdf": "https://arxiv.org/pdf/2605.15131v1.pdf",
+    "abs": "https://arxiv.org/abs/2605.15131v1"
+  },
+  {
+    "id": "2512.18158v1",
+    "title": "PIM-FW: Hardware-Software Co-Design of All-pairs Shortest Paths in DRAM",
+    "summary": "All-pairs shortest paths (APSP) is a fundamental algorithm used for routing, logistics, and network analysis, but the cubic time complexity and heavy data movement of the canonical Floyd-Warshall (FW) algorithm severely limits its scalability on conventional CPUs or GPUs. In this paper, we propose PIM-FW, a novel co-designed hardware architecture and dataflow that leverages processing in and near memory architecture designed to accelerate blocked FW algorithm on an HBM3 stack. To enable fine-grained parallelism, we propose a massively parallel array of specialized bit-serial bank PE and channel PE designed to accelerate the core min-plus operations. Our novel dataflow complements this hardware, employing an interleaved mapping policy for superior load balancing and hybrid in and near memory computing model for efficient computation and reduction. The novel in-bank computing approach allows all distance updates to be performed and stored in memory bank, a key contribution is that eliminates the data movement bottleneck inherent in GPU-based approaches. We implement a full software and hardware co-design using a cycle-accurate simulator to simulate an 8-channel, 4-Hi HBM3 PIM stack on real road-network traces. Experimental results show that, for a 8192 x 8192 graph, PIM-FW achieves a 18.7x speedup in end-to-end execution, and consumes 3200x less DRAM energy compared to a state-of-the-art GPU-only Floyd-Warshall.",
+    "authors": [
+      "Tsung-Han Lu",
+      "Zheyu Li",
+      "Minxuan Zhou",
+      "Tajana Rosing"
+    ],
+    "updated": "2025-12-20T00:44:27Z",
+    "published": "2025-12-20T00:44:27Z",
+    "pdf": "https://arxiv.org/pdf/2512.18158v1.pdf",
+    "abs": "https://arxiv.org/abs/2512.18158v1"
+  },
+  {
+    "id": "2605.17892v1",
+    "title": "CPPL: A Circuit Prompt Programming Language",
+    "summary": "Large language models (LLMs) have shown promise in register-transfer level (RTL) design automation, but direct RTL generation remains difficult to validate, optimize, and integrate with compiler-based hardware design flows. Hardware compiler infrastructures such as CIRCT provide typed intermediate representations, legality checks, and optimization passes, yet current LLMs struggle to emit raw compiler IR because of MLIR syntax, SSA discipline, dialect-specific operations, and strict width constraints. This paper presents CPPL, a compiler-mediated design framework that turns LLM-assisted hardware generation into a statically checkable frontend problem rather than an unconstrained RTL text-generation task. CPPL combines a Python frontend DSL for declaring module interfaces and hierarchy with CPPL IR, a JSON-based circuit IR designed to expose compiler-visible structure while remaining accessible to LLMs. The compiler infers operation widths from declared module ports, validates generated IR, checks hierarchy and port bindings, and deterministically lowers the result to CIRCT for synthesizable Verilog generation. On the RTLLM benchmark, CPPL improves functional correctness over direct Verilog and direct CIRCT IR generation, while CIRCT optimization reduces post-synthesis AIG node counts. These results show that a compiler-mediated interface can make LLM-assisted hardware design more reliable, analyzable, and amenable to backend optimization. CPPL is available at https://github.com/SawyDust1228/CPPL.",
+    "authors": [
+      "Shuo Yin",
+      "Yihe Wang",
+      "Lancheng Zou",
+      "Xufeng Yao",
+      "Tinghuan Chen",
+      "Chen Bai",
+      "Zhengrong Wang",
+      "Tsung-Yi Ho",
+      "Bei Yu"
+    ],
+    "updated": "2026-05-18T05:54:55Z",
+    "published": "2026-05-18T05:54:55Z",
+    "pdf": "https://arxiv.org/pdf/2605.17892v1.pdf",
+    "abs": "https://arxiv.org/abs/2605.17892v1"
+  },
+  {
+    "id": "2509.17393v3",
+    "title": "Program Synthesis via Test-Time Transduction",
+    "summary": "We introduce transductive program synthesis, a new formulation of the program synthesis task that explicitly leverages test inputs during synthesis. While prior approaches to program synthesis--whether based on natural language descriptions or input-output examples--typically aim to generalize from training examples, they often struggle with robustness, especially in real-world settings where training examples are limited and test inputs involve various edge cases. To address this, we propose a novel framework that improves robustness by treating synthesis as an active learning over a finite hypothesis class defined by programs' outputs. We use an LLM to predict outputs for selected test inputs and eliminate inconsistent hypotheses, where the inputs are chosen via a greedy maximin algorithm to minimize the number of LLM queries required. We evaluate our approach on four benchmarks: Playgol, MBPP+, 1D-ARC, and programmatic world modeling on MiniGrid. We demonstrate that our method significantly improves program synthesis in both accuracy and efficiency. We release our code at https://github.com/klee972/SYNTRA.",
+    "authors": [
+      "Kang-il Lee",
+      "Jahyun Koo",
+      "Seunghyun Yoon",
+      "Minbeom Kim",
+      "Hyukhun Koh",
+      "Dongryeol Lee",
+      "Kyomin Jung"
+    ],
+    "updated": "2025-10-21T07:02:56Z",
+    "published": "2025-09-22T06:53:32Z",
+    "pdf": "https://arxiv.org/pdf/2509.17393v3.pdf",
+    "abs": "https://arxiv.org/abs/2509.17393v3"
+  },
+  {
+    "id": "2506.12200v4",
+    "title": "PRO-V-R1: Reasoning Enhanced Programming Agent for RTL Verification",
+    "summary": "Register-Transfer Level (RTL) verification is a primary bottleneck, consuming 60-70% of development time. While Large Language Models (LLMs) show promise for RTL automation, their performance and research focus have overwhelmingly centered on RTL generation rather than verification. Current methods for RTL verification rely on large scale proprietary models (e.g., GPT-4o) to generate Python-based functional references, incurring a high cost and raising data-privacy risks. To date, an end-to-end open-source solution for autonomous verification remains absent. We introduce PRO-V-R1, the first trainable open-source agentic framework for autonomous RTL verification. Our contributions are threefold: (1) we design PRO-V sys, a modular agentic system that couples LLM-based reasoning with programmatic tool use for RTL verification; (2) we establish a data construction pipeline that leverages existing RTL datasets to build simulation-validated, expert-level trajectories tailored for supervised fine-tuning (SFT) RTL verification agents; and (3) we implement an efficient reinforcement learning (RL) algorithm that uses verification-specific rewards derived from program-tool feedback to optimize the end-to-end verification workflow. Our empirical evaluation demonstrates PRO-V-R1 achieves a 57.7% functional correctness rate and 34.0% in robust fault detection, significantly outperforming the base model's 25.7% and 21.8% (respectively) from the state-of-the-art (SOTA) automatic verification system. This configuration also outperforms large-scale proprietary LLMs in functional correctness and shows comparable robustness for fault detection.",
+    "authors": [
+      "Yujie Zhao",
+      "Zhijing Wu",
+      "Boqin Yuan",
+      "Zhongming Yu",
+      "Hejia Zhang",
+      "Wentao Ni",
+      "Chia-Tung Ho",
+      "Haoxing Ren",
+      "Jishen Zhao"
+    ],
+    "updated": "2025-12-08T23:18:22Z",
+    "published": "2025-06-13T20:06:34Z",
+    "pdf": "https://arxiv.org/pdf/2506.12200v4.pdf",
+    "abs": "https://arxiv.org/abs/2506.12200v4"
+  },
+  {
+    "id": "2605.01836v1",
+    "title": "PipeRTL: Timing-Aware Pipeline Optimization at IR-Level for RTL Generation",
+    "summary": "Modern hardware compilers increasingly rely on rich intermediate representations (IRs) to preserve optimization-relevant semantics before generating RTL code. However, one important optimization is still largely deferred to backend tools: pipeline optimization. In common RTL flows, registers are inserted by frontend heuristics or hardware designers and later adjusted by backend retiming after the design has been lowered to a much lower-level netlist representation. At that point, much of the operator-level structure originally exposed by the compiler IR has already been weakened or lost, limiting opportunities for global, compiler-level pipeline optimization. This paper presents PipeRTL, an IR-level pipeline optimization framework for hardware compilers, instantiated in CIRCT. PipeRTL makes the legality of register relocation explicit in the IR, uses a learned timing predictor to approximate downstream delay behavior, and formulates timing-aware register relocation as a global min-cost flow problem under timing constraints. Evaluation on open-source designs under a commercial backend synthesis flow shows that PipeRTL improves downstream implementation quality on average, reducing critical-path delay, power, and area across the evaluated benchmarks, while also providing a stronger starting point for backend retiming. These results indicate that exposing pipeline optimization as an explicit compiler pass can deliver backend-meaningful gains by improving the sequential structure presented to later stages and the resulting downstream implementation quality.",
+    "authors": [
+      "Shuo Yin",
+      "Fangzhou Liu",
+      "Lancheng Zou",
+      "Rongliang Fu",
+      "Wenqian Zhao",
+      "Chen Bai",
+      "Tsung-Yi Ho",
+      "Yuan Xie",
+      "Bei Yu"
+    ],
+    "updated": "2026-05-03T12:07:06Z",
+    "published": "2026-05-03T12:07:06Z",
+    "pdf": "https://arxiv.org/pdf/2605.01836v1.pdf",
+    "abs": "https://arxiv.org/abs/2605.01836v1"
+  },
+  {
+    "id": "2604.16571v1",
+    "title": "EquivFusion: Unifying Hardware Equivalence Checking from Algorithms to Netlists via MLIR",
+    "summary": "Ensuring functional consistency between high-level algorithmic models and low-level hardware implementations is a critical challenge, particularly as modern design flows increasingly span heterogeneous abstractions--from deep learning frameworks to hardware netlists. In this paper, we present EquivFusion, an end-to-end equivalence checking tool tailored for multi-modal circuit designs. Unlike traditional flows that rely on siloed tools or ad-hoc translation, EquivFusion leverages a verification-oriented MLIR lowering pipeline to unify diverse entry points, including PyTorch, C/C++, Chisel, Verilog, and gate-level netlists, into a common intermediate representation. This architecture enables automated, pairwise equivalence checking across diverse abstraction levels by rigorously translating designs into standard formal verification formats, i.e., SMT-LIB, BTOR2, AIGER. We demonstrate EquivFusion's feasibility to bridge the semantic gap between software specifications and hardware realizations, showcasing its effectiveness in facilitating \"shift-left\" formal verification for datapath-intensive hardware designs.",
+    "authors": [
+      "Jiaying Zhu",
+      "Baoqi Zhang",
+      "Mengxia Tao",
+      "Kezhi Li",
+      "Hao Yan",
+      "Qiang Xu",
+      "Min Li"
+    ],
+    "updated": "2026-04-17T12:09:54Z",
+    "published": "2026-04-17T12:09:54Z",
+    "pdf": "https://arxiv.org/pdf/2604.16571v1.pdf",
+    "abs": "https://arxiv.org/abs/2604.16571v1"
+  },
+  {
+    "id": "2605.08553v1",
+    "title": "VeriContest: A Competitive-Programming Benchmark for Verifiable Code Generation",
+    "summary": "Large language models can generate useful code from natural language, but their outputs come without correctness guarantees. Verifiable code generation offers a path beyond testing by requiring models to produce not only executable code, but also formal specifications and machine-checkable proofs. Progress in this direction, however, is difficult to measure: existing benchmarks are often small, focus on only one part of the pipeline, lack ground-truth proofs or rigorous specification validation, or target verification settings far from mainstream software development. We present VeriContest, a benchmark of 946 competitive-programming problems from LeetCode and Codeforces for verifiable code generation in Rust with Verus. Each problem pairs a natural language description with expert-validated formal specifications, judge-accepted Rust code, Verus-checked proofs, and positive and negative test suites. VeriContest is constructed through a three-phase pipeline that scales from manually verified seed problems to semi-automated expansion with human-in-the-loop review. To further strengthen benchmark quality, we use testing as an additional quality-assurance layer for validating postcondition completeness. VeriContest supports isolated and compositional evaluation of specification generation, code generation, proof generation, and end-to-end verified program synthesis. Evaluating ten state-of-the-art models reveals a sharp gap between coding ability and verifiable code generation: the strongest model reaches 92.18% on natural-language-to-code generation, but only 48.31% on specification generation, 13.95% on proof generation, and 5.29% end-to-end. These results identify proof and specification generation as the central bottlenecks for models and establish VeriContest as a rigorous platform for measuring and training future systems that generate code with machine-checkable correctness.",
+    "authors": [
+      "Zichen Xie",
+      "Mrigank Pawagi",
+      "Yuxin Liu",
+      "Aaditi Rai",
+      "Lize Shao",
+      "John Berberian",
+      "Sicong Che",
+      "Wenxi Wang"
+    ],
+    "updated": "2026-05-08T23:25:05Z",
+    "published": "2026-05-08T23:25:05Z",
+    "pdf": "https://arxiv.org/pdf/2605.08553v1.pdf",
+    "abs": "https://arxiv.org/abs/2605.08553v1"
+  },
+  {
+    "id": "2604.13523v1",
+    "title": "ATLAAS: Automatic Tensor-Level Abstraction of Accelerator Semantics",
+    "summary": "Numerous tensor accelerator designs have been proposed, yet most lack well-documented ISAs and compiler backends, limiting evaluation to a handful of operators. Recent work has shown that given a tensor-level ISA specification, complete software stacks including compiler backends can be automatically generated--but writing such specifications remains a manual, expert-driven process. We present ATLAAS, the first end-to-end MLIR-based pipeline that lifts RTL-extracted accelerator semantics to tensor ISA specifications. Starting from bit-level LLVM IR produced by prior architecture-level model extraction, ATLAAS applies an 8-pass semantic lifting pipeline that progressively recovers high-level tensor structure--MAC idioms, saturation semantics, multi-dimensional buffer organizations, and data layout transformations--emitting specifications that immediately enable automatic software stack generation through the ACT ecosystem. We evaluate ATLAAS on the Gemmini systolic-array accelerator, where the pipeline collapses bit-level MLIR by up to 92.9% on processing elements and 24-34% on controller modules. ATLAAS discovers hardware features omitted from the hand-written reference, with correctness validated via Z3 SMT equivalence proofs. Generality is confirmed on TVM's VTA processor, where the same pipeline lifts all four datapath modules without accelerator-specific changes, enabling an automated path from RTL to a performance-competitive compiler backend.",
+    "authors": [
+      "Ruijie Gao",
+      "Haoran Jin",
+      "Jirong Yang",
+      "Nathaniel Bleier"
+    ],
+    "updated": "2026-04-15T06:15:56Z",
+    "published": "2026-04-15T06:15:56Z",
+    "pdf": "https://arxiv.org/pdf/2604.13523v1.pdf",
+    "abs": "https://arxiv.org/abs/2604.13523v1"
+  },
+  {
+    "id": "2605.12421v1",
+    "title": "Formalize, Don't Optimize: The Heuristic Trap in LLM-Generated Combinatorial Solvers",
+    "summary": "Large Language Models (LLMs) struggle to solve complex combinatorial problems through direct reasoning, so recent neuro-symbolic systems increasingly use them to synthesize executable solvers. A central design question is how the LLM should represent the solver, and whether it should also attempt to optimize search. We introduce CP-SynC-XL, a benchmark of 100 combinatorial problems (4,577 instances), and evaluate three solver-construction paradigms: native algorithmic search (Python), constraint modeling through a Python solver API (Python + OR-Tools), and declarative constraint modeling (MiniZinc + OR-Tools). We find a consistent representational divergence: Python + OR-Tools attains the highest correctness across LLMs, while MiniZinc + OR-Tools has lower absolute coverage despite using the same OR-Tools back-end. Native Python is the most likely to return a schema-valid solution that fails verification, whereas solver-backed paths preserve higher conditional fidelity. On the heuristic axis, prompting for search optimization yields only small median speed-ups (1.03-1.12x) and a strongly bimodal effect: many instances slow down, and correctness drops sharply on a long tail of problems. A paired code-level audit traces these regressions to a recurring heuristic trap. Under an efficiency-oriented prompt, the LLM may replace complete search with local approximations (Python), inject unverified bounds (Python + OR-Tools), or add redundant declarative machinery that overwhelms or over-constrains the model (MiniZinc + OR-Tools). These findings support a conservative design principle for LLM-generated combinatorial solvers: use the LLM primarily to formalize variables, constraints, and objectives for verified solvers, and separately check any LLM-authored search optimization before use.",
+    "authors": [
+      "Haoyu Wang",
+      "Yuliang Song",
+      "Tao Li",
+      "Zhiwei Deng",
+      "Yaqing Wang",
+      "Deepak Ramachandran",
+      "Eldan Cohen",
+      "Dan Roth"
+    ],
+    "updated": "2026-05-12T17:15:45Z",
+    "published": "2026-05-12T17:15:45Z",
+    "pdf": "https://arxiv.org/pdf/2605.12421v1.pdf",
+    "abs": "https://arxiv.org/abs/2605.12421v1"
+  },
+  {
+    "id": "2605.15445v1",
+    "title": "From LLM-Generated Conjectures to Lean Formalizations: Automated Polynomial Inequality Proving via Sum-of-Squares Certificates",
+    "summary": "Automated proving of polynomial inequalities is a fundamental challenge in automated mathematical reasoning, where rich algebraic structure and a rapidly growing certificate search space hinder scalability. Purely symbolic approaches provide strong guarantees but often scale poorly as the number of variables or the degree increases, due to expensive algebraic manipulations and rapidly growing intermediate expressions. In parallel, LLM-guided methods have made notable progress, particularly on competition-style inequalities with a small number of variables. To address the remaining scalability challenges, we propose NSPI, a neuro-symbolic framework that combines the complementary strengths of LLMs and symbolic computation for polynomial-inequality proving. Concretely, an LLM proposes a conjecture in the form of an approximate polynomial Sum-Of-Squares (SOS) decomposition; we refine it via symbolic computation to obtain an exact polynomial SOS representation, which directly proves the target inequality, and we further certify the proof in Lean, yielding an end-to-end pipeline from heuristic discovery to machine-checked proof. Experiments on challenging benchmarks involving polynomials with up to 10 variables demonstrate the effectiveness and scalability of the proposed method.",
+    "authors": [
+      "Ruobing Zuo",
+      "Hanrui Zhao",
+      "Gaolei He",
+      "Zhengfeng Yang",
+      "Jianlin Wang"
+    ],
+    "updated": "2026-05-14T22:02:31Z",
+    "published": "2026-05-14T22:02:31Z",
+    "pdf": "https://arxiv.org/pdf/2605.15445v1.pdf",
+    "abs": "https://arxiv.org/abs/2605.15445v1"
+  },
+  {
+    "id": "2604.16584v1",
+    "title": "Certified Program Synthesis with a Multi-Modal Verifier",
+    "summary": "Certified program synthesis (aka vericoding) is the process of automatically generating a program, its formal specification, and a machine-checkable proof of their alignment from a natural-language description. Two challenges make vericoding difficult. First, specifications synthesised from natural language are often either too weak to be meaningful or too strong to be implementable, yet existing approaches lack systematic means to detect such defects. Second, the landscape of program verifiers is fragmented: each tool supports a particular reasoning mode -- auto-active (e.g., Dafny, Verus) or interactive (e.g., Coq, Lean) -- with its own trade-off between automation and expressivity. This forces every synthesis methodology to be tailored to a single verification paradigm, limiting the class of tasks it can handle effectively. We overcome both challenges by structuring the certified synthesis workflow around a multi-modal verifier -- a single tool combining dynamic validation, automated proofs, and interactive proof scripting in one foundational framework. We realise this idea in LeetProof, an agentic pipeline built on Velvet, a multi-modal verifier embedded in Lean. Multi-modality enables LeetProof to validate generated specifications via randomised property-based testing before any code is synthesised, decompose the synthesis task into sub-problems guided by verification conditions, and delegate residual proof obligations to frontier AI provers specialised for Lean. We evaluate LeetProof on benchmarks derived from prior work on certified synthesis. Our specification validation uncovers defects in existing reference benchmarks, and LeetProof's staged pipeline achieves a significantly higher rate of fully certified solutions than a single-mode baseline at the same budget -- consistently across two frontier LLM backends.",
+    "authors": [
+      "Yueyang Feng",
+      "Dipesh Kafle",
+      "Vladimir Gladshtein",
+      "Vitaly Kurin",
+      "George Pîrlea",
+      "Qiyuan Zhao",
+      "Peter Müller",
+      "Ilya Sergey"
+    ],
+    "updated": "2026-04-17T14:56:45Z",
+    "published": "2026-04-17T14:56:45Z",
+    "pdf": "https://arxiv.org/pdf/2604.16584v1.pdf",
+    "abs": "https://arxiv.org/abs/2604.16584v1"
+  },
+  {
+    "id": "2605.17283v1",
+    "title": "OProver: A Unified Framework for Agentic Formal Theorem Proving",
+    "summary": "Recent progress in formal theorem proving has benefited from large-scale proof generation and verifier-aware training, but agentic proving is rarely integrated into prover training, appearing only at inference time. We present OProver, a unified framework for agentic formal theorem proving in Lean 4, in which failed proof attempts are iteratively revised using retrieved compiler verified proofs and Lean compiler feedback. OProver is trained through continued pretraining followed by iterative post-training: each iteration runs agentic proving, indexes newly verified proofs into OProofs and the retrieval memory, uses repair trajectories as SFT data, and uses unresolved hard cases for RL. OProofs is built from public Lean resources, large-scale proof synthesis, and agentic proving traces, containing 1.77M Lean statements, 6.86M compiler-verified proofs, and serialized trajectories with retrieved context, failed attempts, feedback, and repairs. Across five benchmarks, OProver-32B attains the best Pass@32 on MiniF2F (93.3%), ProverBench (58.2%), and PutnamBench (11.3%), and ranks second on MathOlympiad (22.8%) and ProofNet (33.2%) more top placements than any prior open-weight whole-proof prover.",
+    "authors": [
+      "David Ma",
+      "Kaijing Ma",
+      "Shawn Guo",
+      "Yunfeng Shi",
+      "Enduo Zhao",
+      "Jiajun Shi",
+      "Zhaoxiang Zhang",
+      "Gavin Cheung",
+      "Jiaheng Liu",
+      "Zili Wang"
+    ],
+    "updated": "2026-05-17T06:39:05Z",
+    "published": "2026-05-17T06:39:05Z",
+    "pdf": "https://arxiv.org/pdf/2605.17283v1.pdf",
+    "abs": "https://arxiv.org/abs/2605.17283v1"
+  },
+  {
+    "id": "2605.17475v1",
+    "title": "Event-B Agent: Towards LLM Agent for Formal Model Synthesis and Repair",
+    "summary": "Building software that is correct by construction is a long-standing goal in software engineering, as it ensures reliability during design and development rather than after deployment. Formal methods realize this vision by enabling the expression of system behavior and requirements in mathematics, thereby guaranteeing correctness through formal verification, including theorem proving and model checking. However, the steep learning curve and demand for mathematical expertise hinder the widespread adoption of formal methods. Large language models (LLMs) have recently shown promise in bridging this gap through autoformalization. However, existing LLM-based approaches are largely limited to isolated tasks, such as theorem proving without formalization or model synthesis with insufficient verification. While valuable, these efforts do not fully exploit the potential of a more comprehensive framework in which models and proofs evolve together, a process that closely reflects real-world development practice. To address this gap, we propose Event-B Agent, a novel framework inspired by the interleaved nature of software design. Given natural language requirements, Event-B Agent constructs an initial model and iteratively repairs and refines it using formal verification feedback. Refinement simplifies proof discharge, while repair of models and proofs ensures the soundness of each refinement step. Together, these two components reinforce each other to progressively improve the model quality. Evaluation across systems of varying complexity demonstrates that Event-B Agent substantially outperforms baselines in end-to-end formal model synthesis and repair, while maintaining reasonable efficiency. These results suggest that Event-B Agent is a promising step toward correct-by-construction formal model synthesis and repair.",
+    "authors": [
+      "Hongshu Wang",
+      "Xinyue Zuo",
+      "Yuhan Sun",
+      "Qin Li",
+      "Yamine Ait Ameur",
+      "Jin Song Dong"
+    ],
+    "updated": "2026-05-17T14:23:45Z",
+    "published": "2026-05-17T14:23:45Z",
+    "pdf": "https://arxiv.org/pdf/2605.17475v1.pdf",
+    "abs": "https://arxiv.org/abs/2605.17475v1"
+  },
+  {
+    "id": "2602.11966v1",
+    "title": "MING: An Automated CNN-to-Edge MLIR HLS framework",
+    "summary": "Driven by the increasing demand for low-latency and real-time processing, machine learning applications are steadily migrating toward edge computing platforms, where Field-Programmable Gate Arrays (FPGAs) are widely adopted for their energy efficiency compared to CPUs and GPUs. To generate high-performance and low-power FPGA designs, several frameworks built upon High Level Synthesis (HLS) vendor tools have been proposed, among which MLIR-based frameworks are gaining significant traction due to their extensibility and ease of use. However, existing state-of-the-art frameworks often overlook the stringent resource constraints of edge devices. To address this limitation, we propose MING, an Multi-Level Intermediate Representation (MLIR)-based framework that abstracts and automates the HLS design process. Within this framework, we adopt a streaming architecture with carefully managed buffers, specifically designed to handle resource constraints while ensuring low-latency. In comparison with recent frameworks, our approach achieves on average 15x speedup for standard Convolutional Neural Network (CNN) kernels with up to four layers, and up to 200x for single-layer kernels. For kernels with larger input sizes, MING is capable of generating efficient designs that respect hardware resource constraints, whereas state-of-the-art frameworks struggle to meet.",
+    "authors": [
+      "Jiahong Bi",
+      "Lars Schütze",
+      "Jeronimo Castrillon"
+    ],
+    "updated": "2026-02-12T14:01:11Z",
+    "published": "2026-02-12T14:01:11Z",
+    "pdf": "https://arxiv.org/pdf/2602.11966v1.pdf",
+    "abs": "https://arxiv.org/abs/2602.11966v1"
+  },
+  {
+    "id": "2604.02811v2",
+    "title": "ChatSVA: Bridging SVA Generation for Hardware Verification via Task-Specific LLMs",
+    "summary": "Functional verification consumes over 50% of the IC development lifecycle, where SystemVerilog Assertions (SVAs) are indispensable for formal property verification and enhanced simulation-based debugging. However, manual SVA authoring is labor-intensive and error-prone. While Large Language Models (LLMs) show promise, their direct deployment is hindered by low functional accuracy and a severe scarcity of domain-specific data. To address these challenges, we introduce ChatSVA, an end-to-end SVA generation system built upon a multi-agent framework. At its core, the AgentBridge platform enables this multi-agent approach by systematically generating high-purity datasets, overcoming the data scarcity inherent to few-shot scenarios. Evaluated on 24 RTL designs, ChatSVA achieves 98.66% syntax and 96.12% functional pass rates, generating 139.5 SVAs per design with 82.50% function coverage. This represents a 33.3 percentage point improvement in functional correctness and an over 11x enhancement in function coverage compared to the previous state-of-the-art (SOTA). ChatSVA not only sets a new SOTA in automated SVA generation but also establishes a robust framework for solving long-chain reasoning problems in few-shot, domain-specific scenarios. An online service has been publicly released at https://www.nctieda.com/CHATDV.html.",
+    "authors": [
+      "Lik Tung Fu",
+      "Jie Zhou",
+      "Shaokai Ren",
+      "Mengli Zhang",
+      "Jia Xiong",
+      "Hugo Jiang",
+      "Nan Guan",
+      "Xi Wang",
+      "Jun Yang"
+    ],
+    "updated": "2026-04-15T05:23:09Z",
+    "published": "2026-04-03T07:24:14Z",
+    "pdf": "https://arxiv.org/pdf/2604.02811v2.pdf",
+    "abs": "https://arxiv.org/abs/2604.02811v2"
+  },
+  {
+    "id": "2512.15679v1",
+    "title": "A High-level Synthesis Toolchain for the Julia Language",
+    "summary": "With the push towards Exascale computing and data-driven methods, problem sizes have increased dramatically, increasing the computational requirements of the underlying algorithms. This has led to a push to offload computations to general purpose hardware accelerators such as GPUs and TPUs, and a renewed interest in designing problem-specific accelerators using FPGAs. However, the development process of these problem-specific accelerators currently suffers from the \"two-language problem\": algorithms are developed in one (usually higher-level) language, but the kernels are implemented in another language at a completely different level of abstraction and requiring fundamentally different expertise. To address this problem, we propose a new MLIR-based compiler toolchain that unifies the development process by automatically compiling kernels written in the Julia programming language into SystemVerilog without the need for any additional directives or language customisations. Our toolchain supports both dynamic and static scheduling, directly integrates with the AXI4-Stream protocol to interface with subsystems like on- and off-chip memory, and generates vendor-agnostic RTL. This prototype toolchain is able to synthesize a set of signal processing/mathematical benchmarks that can operate at 100MHz on real FPGA devices, achieving between 59.71% and 82.6% of the throughput of designs generated by state-of-the-art toolchains that only compile from low-level languages like C or C++. Overall, this toolchain allows domain experts to write compute kernels in Julia as they normally would, and then retarget them to an FPGA without additional pragmas or modifications.",
+    "authors": [
+      "Benedict Short",
+      "Ian McInerney",
+      "John Wickerson"
+    ],
+    "updated": "2025-12-17T18:32:06Z",
+    "published": "2025-12-17T18:32:06Z",
+    "pdf": "https://arxiv.org/pdf/2512.15679v1.pdf",
+    "abs": "https://arxiv.org/abs/2512.15679v1"
+  },
+  {
+    "id": "2605.05920v1",
+    "title": "LLM-Driven Design Space Exploration of FPGA-based Accelerators",
+    "summary": "Designing field-programmable gate array (FPGA)-based accelerators for modern artificial intelligence workloads requires navigating a large and complex hardware design space encompassing architectural parameters, dataflow strategies, and memory hierarchies, making the process time-consuming and resource-intensive. While the SECDA methodology enables rapid hardware-software co-design of accelerators through SystemC simulation and FPGA execution, identifying optimal accelerator configurations still requires substantial manual effort and domain expertise. This work presents SECDA-DSE, a framework that integrates Large Language Models (LLMs) into the SECDA ecosystem, comprising tools built around SECDA to automate the design space exploration (DSE) of FPGA-based accelerators. SECDA-DSE combines a structured DSE Explorer for generating accelerator configurations with an LLM Stack that performs reasoning-guided exploration using retrieval-augmented generation and chain-of-thought prompting, alongside a feedback loop that enables reinforced fine-tuning for continuous improvement. We demonstrate the feasibility of SECDA-DSE through an initial high-level synthesis based evaluation of a generated accelerator design that meets synthesis timing and resource constraints on an Zynq-7000 FPGA.",
+    "authors": [
+      "Vinamra Sharma",
+      "Xingjian Fu",
+      "Jude Haris",
+      "José Cano"
+    ],
+    "updated": "2026-05-07T09:29:59Z",
+    "published": "2026-05-07T09:29:59Z",
+    "pdf": "https://arxiv.org/pdf/2605.05920v1.pdf",
+    "abs": "https://arxiv.org/abs/2605.05920v1"
+  },
+  {
+    "id": "2603.14239v1",
+    "title": "QiMeng-CodeV-SVA: Training Specialized LLMs for Hardware Assertion Generation via RTL-Grounded Bidirectional Data Synthesis",
+    "summary": "SystemVerilog Assertions (SVAs) are crucial for hardware verification. Recent studies leverage general-purpose LLMs to translate natural language properties to SVAs (NL2SVA), but they perform poorly due to limited data. We propose a data synthesis framework to tackle two challenges: the scarcity of high-quality real-world SVA corpora and the lack of reliable methods to determine NL-SVA semantic equivalence. For the former, large-scale open-source RTLs are used to guide LLMs to generate real-world SVAs; for the latter, bidirectional translation serves as a data selection method. With the synthesized data, we train CodeV-SVA, a series of SVA generation models. Notably, CodeV-SVA-14B achieves 75.8% on NL2SVA-Human and 84.0% on NL2SVA-Machine in Func.@1, matching or exceeding advanced LLMs like GPT-5 and DeepSeek-R1.",
+    "authors": [
+      "Yutong Wu",
+      "Chenrui Cao",
+      "Pengwei Jin",
+      "Di Huang",
+      "Rui Zhang",
+      "Xishan Zhang",
+      "Zidong Du",
+      "Qi Guo",
+      "Xing Hu"
+    ],
+    "updated": "2026-03-15T06:25:09Z",
+    "published": "2026-03-15T06:25:09Z",
+    "pdf": "https://arxiv.org/pdf/2603.14239v1.pdf",
+    "abs": "https://arxiv.org/abs/2603.14239v1"
+  },
+  {
+    "id": "2603.17099v1",
+    "title": "Vectorization of Verilog Designs and its Effects on Verification and Synthesis",
+    "summary": "Vectorization is a compiler optimization that replaces multiple operations on scalar values with a single operation on vector values. Although common in traditional compilers such as rustc, clang, and gcc, vectorization is not common in the Verilog ecosystem. This happens because, even though Verilog supports vector notation, the language provides no semantic guarantee that a vectorized signal behaves as a word-level entity: synthesis tools still resolve multiple individual assignments and a single vector assignment into the same set of parallel wire connections. However, vectorization brings important benefits in other domains. In particular, it reduces symbolic complexity even when the underlying hardware remains unchanged. Formal verification tools such as Cadence Jasper operates at the symbolic level: they reason about Boolean functions, state transitions, and equivalence classes, rather than about individual wires or gates. When these tools can treat a bus as a single symbolic entity, they scale more efficiently. This paper supports this observation by introducing a Verilog vectorizer. The vectorizer, built on top of the CIRCT compilation infrastructure, recognizes several vectorization patterns, including inverted assignments, assignments involving complex expressions, and inter-module assignments. It has been experimented with some Electronic design automation (EDA) tools, and for Jasper tool, it improves elaboration time by 28.12% and reduces memory consumption by 51.30% on 1,157 designs from the ChiBench collection.",
+    "authors": [
+      "Maria Fernanda Oliveira Guimarães",
+      "Ulisses Rosa",
+      "Ian Trudel",
+      "João Victor Amorim Vieira",
+      "Augusto Amaral Mafra",
+      "Mirlaine Crepalde",
+      "Fernando Magno Quintão Pereira"
+    ],
+    "updated": "2026-03-17T19:39:56Z",
+    "published": "2026-03-17T19:39:56Z",
+    "pdf": "https://arxiv.org/pdf/2603.17099v1.pdf",
+    "abs": "https://arxiv.org/abs/2603.17099v1"
+  },
+  {
+    "id": "2604.19856v1",
+    "title": "ChipCraftBrain: Validation-First RTL Generation via Multi-Agent Orchestration",
+    "summary": "Large Language Models (LLMs) show promise for generating Register-Transfer Level (RTL) code from natural language specifications, but single-shot generation achieves only 60-65% functional correctness on standard benchmarks. Multi-agent approaches such as MAGE reach 95.9% on VerilogEval yet remain untested on harder industrial benchmarks such as NVIDIA's CVDP, lack synthesis awareness, and incur high API costs. We present ChipCraftBrain, a framework combining symbolic-neural reasoning with adaptive multi-agent orchestration for automated RTL generation. Four innovations drive the system: (1) adaptive orchestration over six specialized agents via a PPO policy over a 168-dim state (an alternative world-model MPC planner is also evaluated); (2) a hybrid symbolic-neural architecture that solves K-map and truth-table problems algorithmically while specialized agents handle waveform timing and general RTL; (3) knowledge-augmented generation from a 321-pattern base plus 971 open-source reference implementations with focus-aware retrieval; and (4) hierarchical specification decomposition into dependency-ordered sub-modules with interface synchronization. On VerilogEval-Human, ChipCraftBrain achieves 97.2% mean pass@1 (range 96.15-98.72% across 7 runs, best 154/156), on par with ChipAgents (97.4%, self-reported) and ahead of MAGE (95.9%). On a 302-problem non-agentic subset of CVDP spanning five task categories, we reach 94.7% mean pass@1 (286/302, averaged over 3 runs), a 36-60 percentage-point lift per category over the published single-shot baseline; we additionally lead three of four categories shared with NVIDIA's ACE-RTL despite using roughly 30x fewer per-problem attempts. A RISC-V SoC case study demonstrates hierarchical decomposition generating 8/8 lint-passing modules (689 LOC) validated on FPGA, where monolithic generation fails entirely.",
+    "authors": [
+      "Cagri Eryilmaz"
+    ],
+    "updated": "2026-04-21T17:20:24Z",
+    "published": "2026-04-21T17:20:24Z",
+    "pdf": "https://arxiv.org/pdf/2604.19856v1.pdf",
+    "abs": "https://arxiv.org/abs/2604.19856v1"
+  },
+  {
+    "id": "2605.04933v1",
+    "title": "Interaction Tree Semantics for RISC-V: Bridging Compiler and Hardware Verification",
+    "summary": "The Instruction Set Architecture (ISA) is the contract between compilers and processors; proving this contract formally demands cross-level connection to existing mechanized compilers and hardware implementations. As an open, modular ISA gaining adoption across embedded, mobile, and cloud platforms, RISC-V makes a formally verified ISA specification particularly valuable. However, existing formal RISC-V specifications focus on hardware tooling rather than cross-level verification: they provide no machine-checked instruction-level properties and lack support for verifying this contract across levels. We address these limitations with a formal semantics of the RISC-V ISA in Rocq, built on Interaction Trees (ITrees). By leveraging ITree bisimulation and refinement, our semantics enables cross-level verification from compiler IR to hardware within a single framework. Our formalization covers a wide spectrum of RISC-V extensions. The correctness of individual instruction semantics is backed by machine-checked lemmas in Rocq. We further validate it by extracting an executable simulator that passes all standard RISC-V test suites. Three case studies demonstrate the effectiveness of our semantics for cross-level verification: first, we prove semantic equivalence via bisimulation between LLVM IR and RISC-V code on an array access pattern via Vellvm (LLVM ITree semantics); second, we apply translation validation to a specific instruction reordering for macro-operation fusion, distinguishing safe reorderings from those that break program-counter-relative addressing; third, we prove that a Kôika hardware ALU correctly implements all R-type integer operations (e.g., ADD, SUB, AND) against our ISA contract.",
+    "authors": [
+      "Shuanglong Kan",
+      "Sebastian Ertel"
+    ],
+    "updated": "2026-05-06T13:58:30Z",
+    "published": "2026-05-06T13:58:30Z",
+    "pdf": "https://arxiv.org/pdf/2605.04933v1.pdf",
+    "abs": "https://arxiv.org/abs/2605.04933v1"
+  },
+  {
+    "id": "2605.07884v2",
+    "title": "Physics-Inspired Probabilistic Computing for Extremely Large-Scale MIMO Detection in Future 6G Wireless Systems",
+    "summary": "Extremely large-scale multiple-input multiple-output (XL-MIMO) architectures are a key enabler of forthcoming 6G wireless communication networks by allowing high data rates through massive spatial multiplexing. Here, we approach these problems with physics-inspired unconventional computing based on Ising machines (IMs). For binary modulation, probabilistic IMs (PIMs) and oscillator-based IMs achieve optimal ML detection with systems up to 2048x2048 antennas with only 100 iterations, matching optimal sphere decoder performance for computationally treatable sizes and outperforming the minimum mean-square error (MMSE) industrial standard. For M-QAM up to 256, a generalized PIM-inspired framework, based on d-dimensional probabilistic variables (p-dits) that directly encode QAM symbols, shows low bit-error-rate across sizes up to 256x256 antennas, outperforming or matching MMSE with reduced algorithmic complexity. Unlike the binary mapping, the p-dit interaction matrix is independent of the QAM order, enabling adaptive MIMO modulation. These results show a promising scalable paradigm for XL MIMO detection in future 6G networks.",
+    "authors": [
+      "Andrea Grimaldi",
+      "Christian Duffee",
+      "Eleonora Raimondo",
+      "Edoardo Piccolo",
+      "Deborah Volpe",
+      "Filip B. Maciejewski",
+      "Mario Carpentieri",
+      "Massimo Chiappini",
+      "Pedram Khalili Amiri",
+      "Davide Venturelli",
+      "Giovanni Finocchio"
+    ],
+    "updated": "2026-05-11T01:17:06Z",
+    "published": "2026-05-08T15:33:55Z",
+    "pdf": "https://arxiv.org/pdf/2605.07884v2.pdf",
+    "abs": "https://arxiv.org/abs/2605.07884v2"
+  },
+  {
+    "id": "2605.11626v1",
+    "title": "Performance of QUBO-Formulated MIMO Detection Under Hardware Precision Constraints",
+    "summary": "The evolution of multiple-input, multiple-output (MIMO) systems requires the efficient detection algorithms to overcome the exponential computational complexity of optimal maximum likelihood detection. Reformulating MIMO detection as a quadratic unconstrained binary optimization (QUBO) problem enables the use of highly parallel, physics-inspired, hardware-accelerated solvers and non-von Neumann architectures. However, embedding continuous-valued QUBO coefficients into hardware introduces quantization noise due to finite precision, which can severely degrade detection accuracy. This paper presents a rigorous analysis of the performance impact of finite-precision, hardware-accelerated QUBO solvers in MIMO detection. We analytically derive the probability distribution functions of the QUBO matrix entries and introduce novel homogeneous and heterogeneous quantization schemes based on either instantaneous channel state information or its statistical features. We further derive a sufficient condition on the precision required to maintain the optimal solution after quantization. Extensive numerical experiments, across various MIMO system sizes and modulation orders (up to 256-QAM), show that heterogeneous quantization matches the full-precision baseline bit error rate using significantly fewer bits than homogeneous approaches. We provide hardware-aware guidelines for selecting the optimal quantization strategy.",
+    "authors": [
+      "Seyedkhashayar Hashemi",
+      "Elisabetta Valiante",
+      "Ignacio Rozada",
+      "Moslem Noori"
+    ],
+    "updated": "2026-05-12T06:52:34Z",
+    "published": "2026-05-12T06:52:34Z",
+    "pdf": "https://arxiv.org/pdf/2605.11626v1.pdf",
+    "abs": "https://arxiv.org/abs/2605.11626v1"
+  }
+]
