@@ -1,0 +1,59 @@
+paper_id: 2025_thakur_clever_verified_code_generation
+title: CLEVER: A Curated Benchmark for Formally Verified Code Generation
+authors:
+  - Amitayush Thakur
+  - Jasper Lee
+  - George Tsoukalas
+  - Meghana Sistla
+  - Matthew Zhao
+  - Stefan Zetzsche
+  - Greg Durrett
+  - Yisong Yue
+  - Swarat Chaudhuri
+institutions: []
+year: 2025
+date_found: 2026-05-24
+date_published_or_updated: 2025-12-03
+source: NeurIPS official page
+venue: NeurIPS 2025 Datasets and Benchmarks
+url: https://nips.cc/virtual/2025/loc/san-diego/events/datasets-benchmarks-2025
+pdf_path: ""
+supplement_path: ""
+doi: ""
+arxiv_id: ""
+openreview_id: ""
+code_url: https://github.com/trishullab/clever-prover
+project_url: https://huggingface.co/datasets/amitayusht/clever
+tags:
+  - program-synthesis
+  - theorem-proving
+  - formal-methods
+  - baseband-benchmark
+recommendation_level: A
+status: skimmed
+main_topic: program-synthesis
+secondary_topics:
+  - theorem-proving
+  - formal-methods
+keywords:
+  - Lean
+  - benchmark
+  - verified code generation
+  - specification generation
+one_sentence_summary: 一个避免测试泄漏与伪规格的 Lean 验证型代码生成 benchmark，适合作为 proof-aware synthesis 的统一评测底座。
+technical_core: 161 个手工策划任务，分解为 specification generation + implementation generation，并通过 Lean type checker 做后验验证。
+what_is_discovered_or_generated: 生成形式化规格和可验证实现，而不是只生成通过样例测试的代码。
+symbolic_or_proof_component: Lean 类型检查器提供机器可检验正确性。
+hardware_component: 无直接硬件组件。
+cim_pim_component: 无。
+communication_relevance: 可启发通信 kernel 的“规格-实现-证明”三元 benchmark 构造。
+why_relevant_to_user: 用户未来若要做可验证算法发现，缺的不是模型，而是高质量评测问题族；CLEVER 正好提供 benchmark 设计范式。
+possible_research_use: 仿照 CLEVER 建立 detector/decoder/FFT kernel 的 verified benchmark。
+limitations: 当前问题域仍偏通用程序与 Lean；未触及数值误差、定点和硬件语义。
+related_existing_papers:
+  - 2025_lin_goedel_prover_v2
+  - 2025_lee_program_synthesis_test_time_transduction
+duplicate_of: ""
+version_notes: Official NeurIPS 2025 benchmark page plus public code and dataset.
+download_status: PDF not downloaded: environment network restricted
+legal_access_note: Metadata preserved from official benchmark page; report uses official page and public repositories.

@@ -1,0 +1,7 @@
+# 会议与期刊观察列表
+
+- ICLR / ICML / NeurIPS
+- PLDI / POPL / OOPSLA / CAV / FMCAD
+- DAC / DATE / ICCAD / FPGA / FPL
+- ISCA / MICRO / HPCA / ASPLOS
+- TCAD / TVLSI / TSP / JSSC
