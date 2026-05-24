@@ -1,0 +1,58 @@
+paper_id: 2026_liu_foundation_models_scientific_discovery_survey
+title: "Foundation Models for Scientific Discovery: From Paradigm Enhancement to Paradigm Transition"
+authors:
+  - Fan Liu
+  - Jindong Han
+  - Tengfei Lyu
+  - Weijia Zhang
+  - Zhe-Rui Yang
+  - Lu Dai
+  - Cancheng Liu
+  - Hao Liu
+institutions:
+  - HKUST (Guangzhou)
+  - HKUST
+year: 2025
+date_found: 2026-05-24
+date_published_or_updated: 2025-10-17
+source: NeurIPS 2025 / arXiv
+venue: NeurIPS 2025
+url: https://arxiv.org/abs/2510.15280
+pdf_path: workspace/papers/pdf/2026_arXiv_Liu_FoundationModelsScientificDiscovery.pdf
+doi:
+arxiv_id: "2510.15280"
+code_url: https://github.com/usail-hkust/Awesome-Foundation-Models-for-Scientific-Discovery
+project_url:
+tags:
+  - AI-for-science
+  - algorithm-discovery
+  - LLM-agent
+recommendation_level: A
+status: new
+main_topic: AI-for-science
+secondary_topics:
+  - algorithm-discovery
+  - LLM-agent
+keywords:
+  - foundation models
+  - scientific discovery
+  - AI for science
+  - survey
+  - paradigm shift
+one_sentence_summary: "提出 FM-enabled scientific discovery 三阶段演化框架：Meta-Scientific Integration → Hybrid Human-AI Co-Creation → Autonomous Scientific Discovery，系统综述各阶段现状与风险。"
+technical_core: "三阶段框架：(1) Meta-Scientific Integration——FM 作为工具增强传统范式的各环节；(2) Hybrid Human-AI Co-Creation——FM 成为问题定义、推理和发现中的主动协作者；(3) Autonomous Scientific Discovery——FM 作为独立智能体生成新科学知识。综述覆盖 AlphaFold、FunSearch 等关键系统。"
+what_is_discovered_or_generated: "提供了理解 FM 如何改变科学发现的框架和路线图。"
+symbolic_or_proof_component: "讨论中涉及了 formal verification、theorem proving 在自主科学发现中的作用。"
+hardware_component: 无
+cim_pim_component: 无
+communication_relevance: "框架可用于定位通信领域的 AI-for-science 工作所处阶段，指导后续研究方向选择。"
+why_relevant_to_user: "作为 NeurIPS 2025 的位置论文，提供了理解整个 AI for Science 领域的宏观框架，帮助用户将自己的研究定位在正确的范式中。"
+possible_research_use: "将'Hybrid Human-AI Co-Creation'阶段作为近期目标：构建人机协作的基带算法发现系统。"
+limitations: "作为 position paper，具体的工具和方法论指导有限；需要结合具体领域的论文来落地。"
+related_existing_papers:
+  - 2026_mroueh_cliffsearch_agentic_coevolution_algorithm_discovery
+relation: survey_related
+duplicate_of:
+version_notes:
+download_status: downloaded
+legal_access_note:

@@ -1,0 +1,55 @@
+paper_id: 2026_read_neurosim_v1.5_cim_benchmarking
+title: "NeuroSim V1.5: Improved Software Backbone for Benchmarking Compute-in-Memory Accelerators with Device and Circuit-level Non-idealities"
+authors:
+  - James Read
+  - Ming-Yen Lee
+  - Wei-Hsing Huang
+  - Yuan-Chun Luo
+  - Anni Lu
+  - Shimeng Yu
+institutions:
+  - Georgia Institute of Technology
+year: 2026
+date_found: 2026-05-24
+date_published_or_updated: 2026-03-17
+source: IEEE TCAD / arXiv
+venue: IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems
+url: https://arxiv.org/abs/2505.02314
+pdf_path: workspace/papers/pdf/2026_arXiv_NeuroSimV1.5_CIM_Benchmarking.pdf
+doi:
+arxiv_id: "2505.02314"
+code_url: https://github.com/neurosim/NeuroSim
+project_url:
+tags:
+  - CIM-PIM
+  - hardware-algorithm-codesign
+  - EDA
+recommendation_level: A
+status: new
+main_topic: hardware-algorithm-codesign
+secondary_topics:
+  - CIM-PIM
+  - EDA
+keywords:
+  - compute-in-memory
+  - benchmark
+  - accuracy-PPA co-optimization
+  - non-ideality modeling
+  - open-source
+one_sentence_summary: "集成精度-硬件效率联合优化的 CIM 加速器 benchmark 框架，支持 hybrid ACIM/DCIM、transformer、多种 NVM 器件和 GPU 加速仿真。"
+technical_core: "四个贡献：(1) hybrid ACIM/DCIM 架构支持 transformer（含 ViT case study）；(2) TensorRT 量化 + 灵活噪声建模 + 电路级 PPA 估计的联合优化框架；(3) 扩展器件支持包括 nvCap；(4) GPU 加速实现 6.5x 速度提升。噪声模型验证了 SPICE 和硅数据。"
+what_is_discovered_or_generated: "ViT 在 CIM 上的噪声容忍度和面积效率低于同规模 CNN；hybrid 架构为 LLM 等大模型 CIM 部署提供基础。"
+symbolic_or_proof_component: 无
+hardware_component: "这是纯硬件/CIM benchmark 工具，提供从 device→circuit→architecture→algorithm 的完整 co-optimization 流程。"
+cim_pim_component: "完整覆盖 ACIM (RRAM/PCM/FeFET/Flash/nvCap) 和 DCIM (SRAM)，包括 device variation、conductance drift、thermal noise、ADC error 等非理想性。"
+communication_relevance: "如果要将 detector/decoder 映射到 CIM 硬件，NeuroSim V1.5 是进行 accuracy-hardware co-optimization 的关键工具。"
+why_relevant_to_user: "它为 CIM 算法-硬件联合设计提供了可操作的 benchmark 平台，是构建 hardware-in-the-loop algorithm discovery 系统的关键基础设施。"
+possible_research_use: "用 NeuroSim 评估不同 detector/decoder CIM mapping 方案的 accuracy-PPA trade-off。"
+limitations: "当前主要面向神经网络推理，对 iterative/BP/message-passing 等非 NN 工作负载的支持有限。"
+related_existing_papers:
+  - 2025_rizvi_pimfw
+relation: extends
+duplicate_of:
+version_notes:
+download_status: downloaded
+legal_access_note:

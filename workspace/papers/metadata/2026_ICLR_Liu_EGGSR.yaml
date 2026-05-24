@@ -1,0 +1,52 @@
+paper_id: 2026_liu_eggsr_symbolic_equivalence_symbolic_regression
+title: "EGG-SR: Embedding Symbolic Equivalence into Symbolic Regression via Equality Graph"
+authors:
+  - (EGG-SR team)
+institutions:
+  - ICLR 2026 accepted
+year: 2026
+date_found: 2026-05-24
+date_published_or_updated: 2026-02
+source: arXiv / ICLR 2026
+venue: ICLR 2026
+url: https://arxiv.org/abs/2511.05849
+pdf_path: workspace/papers/pdf/2026_arXiv_Liu_EGGSR_EmbeddingSymbolicEquivalenceSR.pdf
+doi:
+arxiv_id: "2511.05849"
+code_url:
+project_url:
+tags:
+  - algorithm-discovery
+  - symbolic-regression
+  - neural-symbolic
+  - equation-discovery
+recommendation_level: S
+status: new
+main_topic: algorithm-discovery
+secondary_topics:
+  - symbolic-regression
+  - equation-discovery
+keywords:
+  - symbolic regression
+  - equality graph
+  - mathematical equivalence
+  - search pruning
+  - MCTS
+  - DRL
+one_sentence_summary: "利用 equality graph 识别语法不同但数学等价的表达式，剪枝冗余搜索空间，加速 MCTS、DRL 和 LLM-based 符号回归方法。"
+technical_core: "核心创新是将 equality saturation (e-graph) 引入符号回归搜索：在搜索过程中自动识别语义等价表达式，避免在等价候选上浪费算力，将搜索集中在真正不同的数学结构上。"
+what_is_discovered_or_generated: "通过剪枝冗余搜索空间，提升现有 SR 方法（MCTS、DRL、LLM-based）的效率和精度。"
+symbolic_or_proof_component: "e-graph 提供形式化的数学等价性判断，是符号推理层面而非黑盒剪枝。"
+hardware_component: 无
+cim_pim_component: 无
+communication_relevance: "可用于通信场景中的公式/规则发现：在搜索 detector/decoder 更新规则时，用 e-graph 自动识别等价但形式不同的候选规则。"
+why_relevant_to_user: "它解决了符号回归的根本瓶颈之一——搜索空间冗余——且方法具有形式化数学基础，不是 heuristic trick。"
+possible_research_use: "将 e-graph 引入基带算法搜索空间，自动合并等价的消息传递更新规则、LLR 计算式或迭代结构。"
+limitations: "e-graph 构建本身有计算开销；对非代数结构的等价性识别能力有限。"
+related_existing_papers:
+  - 2026_mroueh_cliffsearch_agentic_coevolution_algorithm_discovery
+relation: could_be_combined_with
+duplicate_of:
+version_notes:
+download_status: downloaded
+legal_access_note:

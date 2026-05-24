@@ -1,0 +1,53 @@
+paper_id: 2026_mroueh_cliffsearch_agentic_coevolution_algorithm_discovery
+title: "CliffSearch: Structured Agentic Co-Evolution over Theory and Code for Scientific Algorithm Discovery"
+authors:
+  - Youssef Mroueh
+  - et al.
+institutions:
+  - IBM Research
+year: 2026
+date_found: 2026-05-24
+date_published_or_updated: 2026-04-12
+source: arXiv
+venue: preprint
+url: https://arxiv.org/abs/2604.01210
+pdf_path: workspace/papers/pdf/2026_arXiv_Mroueh_CliffSearchAgenticCoevolutionAlgorithmDiscovery.pdf
+doi:
+arxiv_id: "2604.01210"
+code_url:
+project_url:
+tags:
+  - algorithm-discovery
+  - neural-symbolic
+  - LLM-agent
+  - program-synthesis
+recommendation_level: S
+status: new
+main_topic: algorithm-discovery
+secondary_topics:
+  - neural-symbolic
+  - program-synthesis
+keywords:
+  - algorithm discovery
+  - LLM agent
+  - co-evolution
+  - genetic algorithm
+  - reviewer feedback
+one_sentence_summary: "LLM agent 作为进化算子（选择、交叉、变异、审查），以 reviewer 正确性与原创性判断作为一级选择门的算法自动发现框架。"
+technical_core: "将 LLM agent 嵌入进化算法流程：LLM 充当 pair selection、crossover、mutation、review 算子；reviewer 的正确性和原创性判断作为比 benchmark 指标更重要的选择门（selection gate）。"
+what_is_discovered_or_generated: "在 transformer hyper-connections 和 optimizer discovery 任务上演示了自动发现新算法结构。"
+symbolic_or_proof_component: "reviewer agent 提供 symbolic-level 的判断（正确性、原创性），充当形式化反馈的近似。"
+hardware_component: 无
+cim_pim_component: 无
+communication_relevance: "方法可直接迁移到通信算法发现：将 detector/decoder 规则搜索编码为进化搜索空间，用 reviewer agent 检查收敛性、不变量和物理可实现性。"
+why_relevant_to_user: "这是目前最接近'用 AI agent 自动发现可解释算法'框架的工作，且 reviewer feedback 机制可扩展到 formal verification feedback。"
+possible_research_use: "可构建 CliffSearch-style 的基带算法自动发现系统，用 verifier/simulator 替代 reviewer 提供 domain-specific feedback。"
+limitations: "当前仅在 hyper-connections 和 optimizer 任务上验证；reviewer 判断不等于 formal proof；扩展到更复杂的数值算法仍需工作。"
+related_existing_papers:
+  - 2025_lin_goedel_prover_v2
+  - 2026_feng_certified_program_synthesis
+relation: could_be_combined_with
+duplicate_of:
+version_notes:
+download_status: downloaded
+legal_access_note:

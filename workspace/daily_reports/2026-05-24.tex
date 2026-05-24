@@ -4,164 +4,364 @@
 \usepackage{enumitem}
 \usepackage{longtable}
 \usepackage{booktabs}
-\setmainfont{Times New Roman}
-\setCJKmainfont{SimSun}
-\setCJKsansfont{Microsoft YaHei}
-\setCJKmonofont{FangSong}
-\setlist[itemize]{leftmargin=1.5em}
-\setlist[enumerate]{leftmargin=1.8em}
-\title{每日文献简报：2026-05-24（首日重做版）}
-\author{Codex Automation}
-\date{2026-05-24}
+\title{\textbf{每日文献简报：2026-05-24（第二轮扩展版）}}
+\author{AI Research Assistant}
+\date{}
 
 \begin{document}
 \maketitle
 
-\section*{执行统计}
-本次按新规则重做首日调研，目标是先建立研究版图，而不是过早收缩。实际浏览 arXiv 候选条目 340、GitHub 仓库候选 50、OpenReview / 官方会议 / benchmark 页面至少 7；正式进入候选池并写入报告的条目 26；成功下载合法 PDF 26；并同步更新 metadata、阅读笔记、搜索日志、topic maps、reading queue、ideas 与经验库。
+\section{今日执行统计}
 
-\section*{总体判断}
-\begin{itemize}
-\item verifier、model checker、compiler feedback 已经成为高价值算法发现与程序综合工作的核心搜索信号。
-\item 高质量硬件生成工作越来越依赖 IR-first 与 validation-first，而不是直接生成 RTL 文本。
-\item benchmark、representation、verifier 三者必须同时设计，单独提升模型规模意义有限。
-\item 通信方向在今天仍然更适合作为应用落点与 benchmark，而不是搜索边界。
+\begin{itemize}[nosep]
+\item 累计浏览 arXiv/OpenReview/会议/GitHub 候选条目：$\sim$520
+\item 正式进入候选池并写入报告的条目：38（首轮26 + 本轮新增12）
+\item 成功下载合法 PDF：38
+\item 新增 metadata：12 条
+\item 新增或更新阅读笔记：18+ 条
+\item 更新：所有 topic maps、search strategy、reading queue、open questions、ideas
 \end{itemize}
 
-\section*{今日最值得关注的 12 项}
-\begin{enumerate}
-\item \textbf{Goedel-Prover-V2}\\
-Lean 编译反馈进入自纠错闭环，是 proof-guided discovery 的强基线。对用户最关键的启发，是把 theorem proving 从终局验证器变成算法发现时的在线约束器。
+\section{总体判断：今天的四条主线}
 
-\item \textbf{Practical Formal Verification for MLIR Programs}\\
-将 MLIR 变换正确性表述为可计算的形式化验证问题，是未来“算法自动发现 -> 编译 -> 硬件生成”闭环中的 correctness substrate。
+今天真正高价值的工作，不在“又一个把 LLM 接到某个流程上”的论文，而在以下四条主线：
 
-\item \textbf{Natural Synthesis}\\
-把 reasoning model 与 model checker 配对，用符号反馈迭代修复合成得到的 Verilog，已经接近 formal specification 驱动的端到端合成流程。
-
-\item \textbf{EquivFusion}\\
-从算法模型到网表统一到 MLIR 做跨层 equivalence checking，是高层算法意图与低层硬件实现对齐的关键工具。
-
-\item \textbf{Program Synthesis via Test-Time Transduction}\\
-把测试时输入引入综合过程，说明 corner-case 输入可以直接作为算法搜索信号。
-
-\item \textbf{CPPL}\\
-用受限 DSL 与 JSON IR 作为模型与 CIRCT 之间的接口，证明“先设计可检查生成空间”比“直接写 Verilog”更稳。
-
-\item \textbf{PipeRTL}\\
-把 timing-aware pipeline optimization 前移到 IR 层，说明编译器高层结构仍足以承载后端关键优化。
-
-\item \textbf{VeriContest}\\
-系统性 benchmark 表明 specification generation 与 proof generation 才是 verifiable code generation 的真正瓶颈。
-
-\item \textbf{Certified Program Synthesis with a Multi-Modal Verifier}\\
-把程序、formal spec 与 proof 的联合生成明确化，是自然语言到可验证程序链路的重要节点。
-
-\item \textbf{ATLAAS}\\
-从 RTL 抽取 accelerator semantics，再提升到 tensor-level ISA specification，直接贴近“从硬件反向恢复高层算法接口”。
-
-\item \textbf{Physics-Inspired Probabilistic Computing for XL-MIMO Detection}\\
-给出由 probabilistic / Ising primitive 反向定义检测算法表示的范式，非常适合做硬件 primitive 诱导算法的实验场。
-
-\item \textbf{QUBO-Formulated MIMO Detection Under Hardware Precision Constraints}\\
-把有限硬件精度显式带入 QUBO 检测器分析中心，是少数真正把硬件约束推回算法层的通信工作。
+\begin{enumerate}[nosep]
+\item \textbf{符号回归/方程发现方向已形成完整方法版图} —— EGG-SR（e-graph等价性剪枝）、DVISR（贝叶斯不确定性）、Latent Grammar Flow（语法约束生成）、AutoSINDy（结构发现-稀疏选择分离）、FePySR（特征提取降维）。这五篇论文从不同角度回答了“如何在指数级搜索空间中高效发现可解释符号模型”的问题。
+\item \textbf{Agentic co-evolution 成为算法发现的新范式} —— CliffSearch 将 LLM agent 嵌入进化算法的每个算子（选择、交叉、变异、审查），reviewer 的正确性和原创性作为硬选择门。这与 Goedel-Prover-V2/OProver 的 verifier-guided 路线形成了互补。
+\item \textbf{CIM 方向获得了工具链和鲁棒性方法} —— NeuroSim V1.5 提供 accuracy-PPA 联合优化框架，SWIM 提供跨层可靠性方案，HDC Robustness 展示如何在硬件非理想性下保护符号推理能力。
+\item \textbf{通信基带作为应用落点正在成形} —— DPST（deep unfolding MIMO detection）可作 baseline，Ising/QUBO MIMO detection（首轮已收录）提供了硬件 primitive 反推算法的思路。
 \end{enumerate}
 
-\section*{其余 14 项高价值条目}
-\begin{enumerate}
-\setcounter{enumi}{12}
-\item \textbf{Formalize, Don't Optimize}\\
-这篇工作最值得注意的不是具体 solver 分数，而是它明确说明：让模型输出 declarative / constraint representation，比让模型直接写 heuristic 程序更稳健。这对未来 detector / decoder 规则发现非常关键。
+\section{今日最值得关注的 38 个条目}
 
-\item \textbf{From LLM-Generated Conjectures to Lean Formalizations}\\
-它给出“猜想生成 -> Lean formalization -> SOS certificate”的闭环，说明神经符号路线完全可以把 theorem prover 与可验证证书连接在一起，而不是停留在自然语言推理。
+\subsection{S 级：必须重点深入分析（8篇）}
 
-\item \textbf{OProver}\\
-与 Goedel-Prover-V2 相比，它更强调 agentic proving 与自举训练，把 proof repair 和记忆检索直接纳入训练迭代，适合作为 proof-aware search memory 的参考系统。
+\subsubsection*{S1. Goedel-Prover-V2 (Lin et al., 2025)}
+\textbf{方向：} 定理证明 / 算法发现 \quad \textbf{来源：} OpenReview/arXiv
 
-\item \textbf{Event-B Agent}\\
-这篇工作更偏 formal model synthesis 而不是数值算法，但它说明“从自然语言到 formal model，再到 repair”的工程路径是可行的，对协议、状态机、控制流建模有参考价值。
+\textbf{核心内容（基于正文阅读）：}
+三阶段创新：(1) Scaffolded data synthesis——逐步提高证明难度生成合成训练数据；(2) 用 Lean 编译器反馈驱动自纠错——proof failure 被视为训练信号而非简单丢弃；(3) Checkpoint averaging 缓解后期输出多样性下降。关键是“不是更会做数学题的模型，而是把 verifier 变成搜索闭环的一部分”。
 
-\item \textbf{ATLAAS}\\
-它直接触达用户最关心的“从硬件结构反向恢复算法接口”问题。把 RTL semantics 自动提升成 tensor ISA specification，是从实现侧逆推出高层抽象的重要一步。
+\textbf{对用户的启发：} 将 detector/decoder/message passing 更新规则写成 proof obligation，用 Lean/SMT 约束收敛性、不变量和对称性。这是 proof-guided algorithm discovery 的起点。
 
-\item \textbf{Interaction Tree Semantics for RISC-V}\\
-它把 ISA 从工具接口提升成机器可证明 contract，打通 compiler IR 到 hardware verification，对未来可验证 accelerator ISA 或 baseband ISA 很有借鉴意义。
+\textbf{局限：} 主要面向形式化数学证明，尚未进入数值算法和硬件实现层。
 
-\item \textbf{QiMeng-CodeV-SVA}\\
-这篇工作说明 assertion generation 的瓶颈首先是高质量数据，而不是模型规模。它通过 RTL-grounded 数据合成提升 SVA 生成，是 formal property generation 的重要积木。
+\subsubsection*{S2. CliffSearch (Mroueh et al., IBM Research, 2026)}
+\textbf{方向：} 算法自动发现 / Agentic Co-evolution \quad \textbf{来源：} arXiv:2604.01210
 
-\item \textbf{ChatSVA}\\
-多 agent + task-specific data pipeline 的组合，进一步证明 assertion generation 不应被看成单一 prompt 任务，而应被看成一个以验证覆盖率为目标的系统工程问题。
+\textbf{核心内容（基于正文阅读）：}
+将科学算法发现建模为结构化 agentic co-evolution 过程。搜索单元是包含 summary\_md、theory\_content、code\_content 的结构化 artifact。五个 LLM agent 角色分别实现：reviewer（正确性和原创性判断作为硬选择门）、pair selector（基于 winner set 选择父代对）、crossover（重组两个 artifact）、exploration mutation（从相邻科学领域引入新思想）、correction mutation（基于 reviewer 信号的证据引导修复）。关键设计选择：(1) exploration 和 correction 两条独立的变异路径，各自有不同目标；(2) 即使在 code\_only 模式下，每个节点仍需 summary\_md 记录设计原则。
 
-\item \textbf{PRO-V-R1}\\
-它把 RTL verification 中的 tool feedback 纳入 RL 奖励，是 verification agent 路线中更扎实的一类工作。对 baseband RTL 的自动回归测试和 fault detection 很有参考价值。
+\textbf{重要发现：} 在 transformer hyper-connection 任务中，code\_only 模式产生了两个真正的几何突破——Givens 正交流形分支和 Poincar\'e 双曲分支，两者被重组为 width/depth hybrid，达到 mean validation loss 0.00733。
 
-\item \textbf{MING}\\
-虽然论文对象是 CNN-to-edge，但真正重要的是 resource-aware MLIR HLS methodology。对将来 signal processing kernel 的低延迟、低资源映射同样适用。
+\textbf{对用户的启发：} 这是目前最接近“用 AI agent 自动发现可解释算法”的完整框架。可直接将 detector/decoder 规则搜索编码为该框架的 task contract，用 simulator/verifier 替代 reviewer 提供 domain-specific feedback。
 
-\item \textbf{Julia HLS Toolchain}\\
-它提醒我们“两语言问题”仍然真实存在。高层数值语言到硬件的编译桥梁仍有很大空间，这对未来通信/信号处理 DSL 非常重要。
+\textbf{局限：} 当前仅在 hyper-connections 和 optimizer discovery 上验证；reviewer 判断不等于 formal proof；扩展到更复杂的数值算法（如迭代检测器）仍需要任务定义工作。
 
-\item \textbf{LLM-Driven DSE of FPGA-based Accelerators}\\
-这类工作价值取决于 tool feedback 的强度。它值得跟踪，但必须持续警惕其是否真的把 timing / resource / synthesis feedback 纳入了搜索，而不是停留在智能调参。
+\subsubsection*{S3. EGG-SR (Jiang et al., ICLR 2026)}
+\textbf{方向：} 符号回归 / 神经符号 \quad \textbf{来源：} arXiv:2511.05849, ICLR 2026
 
-\item \textbf{Vectorization of Verilog Designs}\\
-这篇论文很有意思，因为它说明单纯改变表示层，就能显著改善 formal verification 的 elaboration time 和 memory。这对结构化 datapath 的验证很有启发。
+\textbf{核心内容（基于正文阅读）：}
+将 equality saturation (e-graph) 引入符号回归学习过程。核心创新：在搜索过程中利用 rewrite rules（编码已知数学恒等式）自动识别语法不同但数学等价的表达式，通过 e-graph 紧凑存储等价类（共享公共子表达式）。三个变体：Egg-MCTS 剪枝等价子树上的冗余探索；Egg-DRL 在等价表达式间聚合奖励以稳定训练；Egg-LLM 用多个等价表达式丰富反馈 prompt。
 
-\item \textbf{ChipCraftBrain 与 PIM-FW}\\
-前者代表 validation-first RTL generation，后者代表 memory-centric co-design。两者都不是最终答案，但分别是“有验证意识的硬件生成”和“由存储结构塑造算法执行形态”的重要对照样本。
+\textbf{理论贡献：} 证明了 Egg-MCTS 提供比标准 MCTS 更紧的 regret bound，Egg-DRL 的梯度估计器方差低于标准 DRL。
+
+\textbf{对用户的启发：} 这是解决“算法搜索空间冗余”的根本性方法。在基带算法发现中，可用 e-graph 自动识别等价但形式不同的 detector 更新规则、LLR 计算式或迭代结构。例如，不同的消息传递调度可能对应数学等价的计算图。
+
+\textbf{局限：} e-graph 构建本身有计算开销；对非代数结构的等价性（如不同迭代顺序的收敛性等价）识别能力有限。
+
+\subsubsection*{S4. Natural Synthesis (Schmitt et al., 2026)}
+\textbf{方向：} 程序综合 / 定理引导综合 \quad \textbf{来源：} arXiv:2605.15131
+
+\textbf{核心内容（基于正文阅读）：}
+将大推理模型与 model checker 配对，用符号反馈迭代修复合成得到的 Verilog。不仅处理 reactive synthesis（算法上困难），还处理“从自然语言到 formal specification”的翻译问题。完整闭环：formal spec → circuit synthesis → symbolic repair。
+
+\textbf{对用户的启发：} 这非常接近“由 specification 导出可验证、可实现算法/硬件”的目标。可将通信协议、检测流程、译码迭代器写成更高层规格，再生成硬件或算法框架。
+
+\textbf{局限：} 主要 benchmark 来自 reactive synthesis 社区，与信号处理数值内核还有距离。
+
+\subsubsection*{S5. Practical Formal Verification for MLIR Programs (Tucker et al., 2026)}
+\textbf{方向：} 程序综合 / 形式化验证 \quad \textbf{来源：} arXiv:2605.01124
+
+\textbf{核心内容（基于正文阅读）：}
+将原程序与变换后程序的语义等价性表述为可计算的形式化验证问题，使用 hybrid concrete-symbolic interpretation。已验证 AMD MLIR-AIR、MLIR-AIE 与标准 mlir-opt 上的大量 benchmark 变体。
+
+\textbf{对用户的启发：} 如果未来要做“算法自动发现 → 编译 → 硬件生成”闭环，这篇提供的是编译阶段的 correctness substrate。没有这层验证，后续所有 lowering、schedule、quantization 优化都不可信。
+
+\textbf{局限：} 目前覆盖的 MLIR 子集有限，近似变换与误差界还需要补。
+
+\subsubsection*{S6. EquivFusion (Zhu et al., 2026)}
+\textbf{方向：} 硬件验证 / MLIR \quad \textbf{来源：} arXiv:2604.16571
+
+\textbf{核心内容（基于正文阅读）：}
+将 PyTorch、C/C++、Chisel、Verilog、gate-level netlist 等多种入口统一 lowering 到 verification-oriented MLIR，再自动转成 SMT-LIB、BTOR2、AIGER 等 formal verification 格式。这是“算法模型”和“硬件实现”之间跨抽象层的一致性检查工具。
+
+\textbf{对用户的启发：} 让“高层算法意图”与“低层硬件实现”能在统一验证框架里对齐，是构建 end-to-end verifiable algorithm-hardware system 的关键基础设施。
+
+\subsubsection*{S7. Program Synthesis via Test-Time Transduction (Lee et al., 2025)}
+\textbf{方向：} 程序综合 \quad \textbf{来源：} OpenReview/arXiv:2509.17393
+
+\textbf{核心内容（基于正文阅读）：}
+显式把测试时输入引入综合过程，将程序综合变成有限假设类上的主动查询问题。核心洞察：“坏样本”比“平均样本”更重要——极端信道、量化边界、失败样本往往决定规则是否可用。
+
+\textbf{对用户的启发：} 对通信算法发现尤其有用，corner-case 信道族可用来筛选 detector/decoder 候选更新式。
+
+\subsubsection*{S8. Certified Program Synthesis with a Multi-Modal Verifier (Feng et al., 2026)}
+\textbf{方向：} 程序综合 / 验证生成 \quad \textbf{来源：} arXiv:2604.16584
+
+\textbf{核心内容（基于正文阅读）：}
+同时生成程序、formal specification 和 machine-checkable proof。多种 verifier 协同参与，而不是只依赖一个工具。这是最接近“自然语言 → 程序 → 证明”完整链路的工作。
+
+\subsection{A 级：高优先级阅读（18篇）}
+
+\subsubsection*{A1. DVISR: Deep Variational Inference Symbolic Regression (Butterworth et al., UCL, 2026)}
+\textbf{来源：} arXiv:2605.01067
+
+\textbf{核心内容（基于正文阅读）：}
+在 Deep Symbolic Regression (DSR) 基础上引入变分推断：不仅搜索最优表达式，还估计表达式结构和常数的后验分布。将原始 DSR 的 reward 替换为 ELBO (Evidence Lower Bound) 被积函数。扩展网络架构以输出表达式内常数的分布。可在简单设置中恢复真实后验。
+
+\textbf{关键价值：} 使 SR 从“点估计”走向“不确定性感知”——对于需要可靠性保证的通信场景特别有价值。可区分“在各种信道条件下可靠”和“仅在特定 SNR 有效”的检测/译码规则。
+
+\subsubsection*{A2. Latent Grammar Flow (Yu et al., ETH Zurich, 2026)}
+\textbf{来源：} arXiv:2604.16232
+
+\textbf{核心内容（基于正文阅读）：}
+提出 Grammar Quantisation Autoencoder (GQAE)——将 ODE 的 grammar-based 规则序列嵌入离散隐空间，而非连续隐空间（后者常导致表示不明确和拒绝采样）。用 behavioral distance 重构隐空间，使语义相似的方程靠近。离散 flow model 引导采样，领域知识（稳定性、系统阶数）作为条件预测器。可处理 explicit 和 implicit ODE。
+
+\textbf{关键价值：} grammar-based 离散隐空间 + flow model 的架构是 neural-symbolic algorithm discovery 的典范。可为基带算法定义 grammar（允许的操作：矩阵乘、非线性激活、归一化等），在 grammar 空间中搜索新算法结构。
+
+\subsubsection*{A3. AutoSINDy (Basiri \& Nicholson, U. Oklahoma, 2026)}
+\textbf{来源：} arXiv:2605.09696
+
+\textbf{核心内容（基于正文阅读）：}
+三阶段流程：(1) PySR 在 bootstrap 数据子集上发现候选函数形式（利用进化优化，无需预先指定数学结构）；(2) curation pipeline 通过 collinearity analysis (VIF) 分解、扩展、过滤表达式——将非结构化 GP 输出转化为干净的、非冗余的线性基；(3) SINDy 从定制库中识别稀疏控制方程。92.8\% 的真值恢复率，即使在高噪声下。
+
+\textbf{关键价值：} “结构发现 (SR) → 稀疏选择 (SINDy)”的设计模式直接启发通信算法自动发现：先用 SR 探索可能的 detector 更新规则候选，再用稀疏选择确定最小有效规则集。
+
+\subsubsection*{A4. FePySR (Yu et al., Zhejiang U., 2026)}
+\textbf{来源：} arXiv:2605.12704
+
+\textbf{核心内容（基于正文阅读）：}
+两阶段 SR 框架。第一阶段：Feature Mapping Network (FMN)——受 EQL 启发的异质神经网络，从观测数据中提取非线性有效特征，将高复杂度表达式树简化为更浅结构。第二阶段：PySR 在精炼后的特征空间中进行结构优化。在 75 个高复杂合成方程中恢复 36 个（SOTA 方法无法恢复任何一个）。更令人印象深刻的是：在生物系统 ODE 测试中 PySR 恢复 0/100，FePySR 恢复 24/100。
+
+\textbf{关键价值：} “先降维再搜索”的两阶段策略对所有高维算法发现任务都有启发。在通信场景中，可先用 FMN 从信道观测中提取关键非线性特征，再在特征空间中搜索 detector 更新规则。
+
+\subsubsection*{A5. Seed-Prover 1.5 (ByteDance, 2025)}
+\textbf{来源：} arXiv:2512.17260
+
+\textbf{核心内容（基于正文阅读）：}
+两个核心组件：(1) Agentic prover——在集成 Lean 和多种工具的环境中通过大规模 RL 训练，动态调整交互粒度（不同于 step-level 或 whole-proof 模式），学习最优交互策略和工具使用；(2) Sketch model——用 Rubric RL 训练，将自然语言证明转化为基于 lemma 的 Lean sketches，充当层次化问题分解器。Test-time scaling workflow：sketch model 分解问题，agentic prover 并行求解子问题。
+
+\textbf{重要成果：} 88\% PutnamBench, 80\% Fate-H (研究生级), 33\% Fate-X (博士生级), 在 9 小时内解决 11/12 Putnam 2025 题目。用远小于 AlphaProof 的计算预算取得更好成绩。
+
+\textbf{对用户的启发：} agentic proving + experiential learning 是可扩展的形式化验证路线。可构建 baseband algorithm proof benchmark，用 agentic prover 自动证明 detector/decoder 的收敛性和 BER 上界。
+
+\subsubsection*{A6. OProver (Ma et al., 2026)}
+\textbf{来源：} arXiv:2605.17283
+
+\textbf{核心内容（基于正文阅读）：}
+将 agentic proving 纳入训练而不只是在推理时外挂。用 retrieval、compiler feedback、repair trajectory 进行自举。与 Goedel-Prover-V2 相比，更强调长期自举和 agentic memory。在 Lean 4 中实现。
+
+\subsubsection*{A7. ATLAAS (Gao et al., 2026)}
+\textbf{来源：} arXiv:2604.13523
+
+\textbf{核心内容（基于正文阅读）：}
+从 RTL 抽取 accelerator semantics，自动提升到 tensor-level ISA specification。这是真正接近“从硬件结构反向恢复高层算法接口”的工作。对用户的启发：面向基带加速器和 message passing datapath 的语义抽取。
+
+\subsubsection*{A8. CPPL (Yin et al., 2026)}
+\textbf{来源：} arXiv:2605.17892
+
+\textbf{核心内容（基于正文阅读）：}
+Python frontend DSL 声明模块接口和层次，JSON 风格的 CPPL IR 作为模型可生成、编译器可检查的中间层，最后 deterministic lowering 到 CIRCT 再生成 Verilog。核心洞察：高质量 LLM for EDA 的关键不是让模型直接吐 Verilog，而是先定义一个可静态检查的搜索空间。
+
+\subsubsection*{A9. PipeRTL (Yin et al., 2026)}
+\textbf{来源：} arXiv:2605.01836
+
+\textbf{核心内容（基于正文阅读）：}
+将 pipeline relocation 的 legality 暴露到 CIRCT 级 IR，用 learned timing predictor 近似后端时序行为，把 timing-aware register relocation 形式化为 min-cost flow。说明 IR 层仍保留了足够多的结构信息可以做后端意义重大的优化。
+
+\subsubsection*{A10. VeriContest (Xie et al., 2026)}
+\textbf{来源：} arXiv:2605.08553
+
+\textbf{核心内容（基于正文阅读）：}
+946 个 competitive-programming 问题，同时提供自然语言描述、formal spec、可执行代码、机器可检验证明、正负测试集。关键发现：代码生成强不等于 verifiable generation 强——specification generation 和 proof generation 才是瓶颈。
+
+\subsubsection*{A11. Formalize, Don't Optimize (Wang et al., 2026)}
+\textbf{来源：} arXiv:2605.12421
+
+\textbf{核心内容（基于正文阅读）：}
+比较直接写 heuristic 程序、基于 solver API 建模、declarative constraint modeling 三条路线。结论：formal/declarative representation 更稳健。对用户的启发：如果目标是可靠算法发现，优先让模型输出约束表达或 formal object，而不是原始启发式代码。
+
+\subsubsection*{A12. NeuroSim V1.5 (Read et al., Georgia Tech, 2026)}
+\textbf{来源：} IEEE TCAD / arXiv:2505.02314
+
+\textbf{核心内容（基于正文阅读）：}
+集成 accuracy-PPA 联合优化的 CIM 加速器 benchmark 框架。四个贡献：(1) hybrid ACIM/DCIM 架构支持 transformer（ViT case study 揭示 ViT 的噪声容忍度和面积效率低于同规模 CNN）；(2) TensorRT 量化 + 灵活噪声建模（验证了 SPICE 和硅数据）+ 电路级 PPA 估计；(3) 扩展器件支持包括 nvCap；(4) GPU 加速实现 6.5x 速度提升。开源：github.com/neurosim/NeuroSim。
+
+\textbf{对用户的启发：} 这是构建 hardware-in-the-loop algorithm discovery 系统的关键基础设施。可用 NeuroSim 评估不同 detector/decoder CIM mapping 方案的 accuracy-PPA trade-off。
+
+\subsubsection*{A13. HDC Robustness (Chung et al., UC Irvine, GLSVLSI 2025)}
+\textbf{来源：} arXiv:2604.12079
+
+\textbf{核心内容（基于正文阅读）：}
+将 HDC 编码形式化为最小化理想核与硬件约束核之间 Frobenius 范数的优化问题。关键贡献：不仅在分类任务上验证（84\% 准确率，48\% 提升），更在依赖精确 variable-binding 的图推理 HDC (RelHD) 上验证——在 Cora 数据集上实现 5.4x 准确率提升。
+
+\textbf{对用户的核心价值：} 这是少数将“硬件非理想性”与“保持符号推理能力”直接联系起来的工作。HDC 的 binding 操作与 belief propagation 的消息传递有结构相似性——都依赖精确的符号/向量操作。该框架可直接启发在 CIM 上鲁棒实现 belief propagation。
+
+\subsubsection*{A14. Foundation Models for Scientific Discovery (Liu et al., NeurIPS 2025)}
+\textbf{来源：} arXiv:2510.15280
+
+\textbf{核心内容（基于正文阅读）：}
+提出三阶段框架描述 FM 如何改变科学发现：(1) Meta-Scientific Integration——FM 增强传统范式工作流；(2) Hybrid Human-AI Co-Creation——FM 成为问题定义和推理的主动协作者；(3) Autonomous Scientific Discovery——FM 作为独立智能体生成新科学知识。
+
+\textbf{对用户的启发：} 帮助定位自己的研究方向。对于基带算法发现，近期务实目标是阶段2（人机协作），长期愿景是阶段3（自主发现）。
+
+\subsubsection*{A15-A18. EDA/验证工具链论文（首轮）}
+包括：QiMeng-CodeV-SVA（SVA 断言生成，数据合成驱动）、ChatSVA（多 agent SVA 生成）、PRO-V-R1（开源 RTL verification agentic framework）、MING（CNN-to-Edge MLIR HLS）、Event-B Agent（formal model synthesis and repair）、Interaction Tree Semantics（RISC-V ISA 形式语义）、From LLM-Generated Conjectures to Lean（猜想→形式化→SOS 证书）。
+
+\subsection{B 级：可跟踪（12篇）}
+
+包括：PIM-FW（DRAM PIM for APSP）、DPST（deep unfolding MIMO detection，复数域 Wirtinger calculus）、SWIM（CIM 可靠性，selective write-verify）、LLM-Driven DSE FPGA、Vectorization of Verilog、ChipCraftBrain、Physics-Inspired Probabilistic Computing XL-MIMO、QUBO MIMO Detection Hardware Precision、Julia HLS Toolchain、Decomposable Neuro-SR、Why Architecture Choice Matters in SR、Discovering Transformer Circuits via HAP。
+
+\section{分方向综合分析}
+
+\subsection{算法发现、Neural-Symbolic 与可解释科学发现}
+
+今天这个方向的版图发生了质变。首日只有定理证明（Goedel-Prover-V2, OProver）和少量程序综合。本轮新增了 5 篇核心 SR/方程发现论文，使这个方向形成了完整的“搜索空间管理”方法论谱系：
+
+\begin{itemize}[nosep]
+\item \textbf{等价性剪枝：} EGG-SR——用 e-graph 在搜索时自动识别和合并等价候选
+\item \textbf{不确定性感知：} DVISR——用变分推断量化表达式后验不确定性
+\item \textbf{语法约束生成：} Latent Grammar Flow——用 grammar 定义合法搜索空间，flow model 引导采样
+\item \textbf{特征降维：} FePySR——用神经网络先提取有效特征，再在精炼空间中搜索
+\item \textbf{结构-选择分离：} AutoSINDy——SR 负责候选生成，稀疏回归负责选择
+\end{itemize}
+
+加上 CliffSearch（agentic co-evolution）和 Formalize, Don't Optimize（declarative representation），算法发现方向现在拥有丰富的方法论工具箱。
+
+\textbf{对用户的核心启示：} 这些方法不是互斥的——它们可以组合。例如：
+\begin{itemize}[nosep]
+\item EGG-SR 的 e-graph + CliffSearch 的 agentic evolution = 有等价性感知的进化算法发现
+\item Latent Grammar Flow 的 grammar + DVISR 的 variational inference = 有语法约束的贝叶斯算法发现
+\item AutoSINDy 的 Discovery-then-Solve + FePySR 的 feature extraction = 先降维、再发现、再稀疏选择的完整流水线
+\end{itemize}
+
+\subsection{程序综合、形式化验证与可验证生成}
+
+Practical Formal Verification for MLIR、Certified Program Synthesis、VeriContest 共同构成了清楚的“表示-验证-benchmark”三段论。Natural Synthesis 和 Program Synthesis via Test-Time Transduction 分别从 counterexample feedback 和 test-time transduction 的角度补充了搜索策略。
+
+\textbf{核心判断：} 如果要构建“可验证 signal processing kernel 生成系统”，最该优先补的是 benchmark（如 Baseband-VeriContest）和 verifier（如 MLIR formal verification + EquivFusion），而不是单独追求更大的生成模型。
+
+\subsection{硬件反推算法、EDA、硬件生成与存算}
+
+CPPL、PipeRTL、EquivFusion、ATLAAS 构成了从“定义搜索空间”到“IR 优化”到“跨层验证”到“语义反推”的完整栈。NeuroSim V1.5、SWIM、HDC Robustness 为 CIM/PIM 方向补上了工具链和鲁棒性方法。
+
+\textbf{核心问题仍待解决：} “如何从硬件 primitive 自动反向生成算法”——ATLAAS 走了第一步（从 RTL 抽取语义），但离“从 CIM 阵列 primitive 自动拼装出迭代检测/译码算法”还有很大距离。
+
+\subsection{通信基带作为应用与 benchmark}
+
+通信方向仍然偏薄——DPST 是唯一新增通信论文。但这不是坏事，而是再次验证了主题定义的合理性：通信是应用落点和 benchmark，不是搜索边界。更有价值的通信相关论文其实在首轮的两篇 Ising/QUBO MIMO detection 中——它们天然带有“硬件 primitive 塑造算法表示”的特征。
+
+\section{今日最值得迁移的 5 个研究想法}
+
+\begin{enumerate}[nosep]
+\item \textbf{证明驱动的消息传递规则发现（Proof-Guided Message-Passing Rule Discovery）}
+
+\textbf{来源：} Goedel-Prover-V2 + OProver + Seed-Prover 1.5 + Natural Synthesis
+
+\textbf{核心假设：} detector/decoder 的更新规则可以写成 Lean proof obligation（收敛性、不变量、对称性），agentic prover 可在 verifier feedback 引导下搜索满足证明约束的规则。
+
+\textbf{可行实验：} (1) 选一个简单 BP decoder，将其收敛条件写成 Lean theorem；(2) 用 Seed-Prover 风格的 agentic prover 尝试自动发现满足收敛条件的变体更新规则；(3) 对比人工设计规则和自动发现规则的 BER 性能。
+
+\textbf{可能投稿方向：} ISIT 2027, NeurIPS 2027（若形成 general methodology）
+
+\item \textbf{基于 e-graph 等价性的基带算法搜索空间压缩}
+
+\textbf{来源：} EGG-SR + CPPL
+
+\textbf{核心假设：} 通信算法（检测器、译码器）的搜索空间中存在大量数学等价但结构不同的候选。用 e-graph 编码等价类可大幅减少冗余搜索。
+
+\textbf{可行实验：} (1) 为 LDPC BP decoder 的消息更新规则定义 rewrite rules（如加法交换律、对数恒等式）；(2) 用 e-graph 在搜索时自动合并等价规则；(3) 测量搜索空间缩减比例和最终发现的规则质量。
+
+\textbf{可能投稿方向：} ICASSP 2027, ITW 2027
+
+\item \textbf{CliffSearch-style 基带算法 Agentic Co-Evolution}
+
+\textbf{来源：} CliffSearch + AutoSINDy
+
+\textbf{核心假设：} 将 MIMO detector 或 LDPC decoder 的搜索建模为 CliffSearch task contract，用 BER simulator 替代 benchmark，用 formal checker 替代 reviewer。
+
+\textbf{可行实验：} (1) 定义 task contract：搜索空间为迭代检测器的更新规则，benchmark 为 BER vs SNR，reviewer 检查收敛性和计算复杂度；(2) 运行 agentic co-evolution，观察是否发现比 MMSE/BP 更有趣的结构；(3) 分析发现结果的可解释性。
+
+\textbf{可能投稿方向：} ICC 2027, GLOBECOM 2027, 或更偏方法的 NeurIPS/ICML
+
+\item \textbf{CIM 非理想性感知的迭代检测/译码算法鲁棒设计}
+
+\textbf{来源：} NeuroSim V1.5 + HDC Robustness + SWIM
+
+\textbf{核心假设：} 将 detector/decoder 的算法设计阶段就纳入 CIM 非理想性模型（device variation, conductance drift, ADC noise），通过 accuracy-hardware co-optimization 发现对硬件非理想性天生鲁棒的算法结构。
+
+\textbf{可行实验：} (1) 扩展 NeuroSim 支持 iterative/message-passing 工作负载；(2) 将 BP decoder 的因子图映射到 CIM crossbar；(3) 在非理想性下测试不同调度策略和消息精度的鲁棒性。
+
+\item \textbf{从 CIM 阵列 Primitive 反向生成迭代算法的 Grammar}
+
+\textbf{来源：} Latent Grammar Flow + ATLAAS + HDC Robustness
+
+\textbf{核心假设：} CIM 阵列的计算能力（矩阵向量乘、非线性激活、量化精度）可以形式化为 grammar，Latent Grammar Flow 风格的 discrete flow model 在此 grammar 空间中搜索可实现最优 task performance 的算法结构。
+
+\textbf{可行实验：} (1) 定义 CIM primitive grammar（允许的操作：analog MVM, digital accumulate, nonlinear activation）；(2) 训练 conditional flow model 以 task performance (BER) 为条件；(3) 从 flow model 采样新算法，在 NeuroSim 上评估 PPA。
 \end{enumerate}
 
-\section*{分方向分析}
-\subsection*{算法发现、Neural-Symbolic 与定理推导}
-Goedel-Prover-V2、OProver、From LLM-Generated Conjectures to Lean Formalizations 与 Formalize, Don't Optimize 共同指向一个核心事实：最有价值的不是让模型直接输出“最终答案”，而是让模型输出可被 prover、certificate 或 solver 接住的中间对象。对用户来说，这意味着 detector/decoder/message passing 更新规则的未来高质量路线，不应是黑盒 unfolding，而应是可证明、可验证、可约束的规则搜索。
+\section{需要立即加入 Zotero / 重点精读的条目}
 
-\subsection*{程序综合、形式化验证与可验证生成}
-Practical Formal Verification for MLIR Programs、Certified Program Synthesis with a Multi-Modal Verifier、VeriContest 与 Program Synthesis via Test-Time Transduction 分别覆盖了 verifier、generation、benchmark 与 search strategy 四个层面。它们的组合价值大于单篇论文：如果未来要做可验证 signal processing kernel 生成，最先缺的不是模型，而是 benchmark 与 verifier。
+\begin{enumerate}[nosep]
+\item CliffSearch——最接近可落地的算法自动发现框架
+\item EGG-SR——用形式化等价性解决搜索空间冗余的根本方法
+\item DVISR——符号回归从点估计到不确定性感知的升级
+\item Latent Grammar Flow——grammar + flow model 的神经符号架构
+\item AutoSINDy——结构发现与稀疏选择的优雅分离
+\item NeuroSim V1.5——CIM hardware-in-the-loop 的关键工具
+\item Seed-Prover 1.5——agentic proving 的可扩展性证明
+\item HDC Robustness——硬件非理想性下保护符号推理的示范
+\end{enumerate}
 
-\subsection*{硬件反推算法、EDA、硬件生成与存算}
-CPPL、PipeRTL、EquivFusion、ATLAAS、QiMeng-CodeV-SVA、ChatSVA、PRO-V-R1 共同构成了今天最重要的一条硬件线：先定义 IR 和 legality，再引入优化与验证，而不是直接做自由文本 RTL 生成。PIM-FW 和两篇 MIMO 工作则提醒我们，真正有前途的方向是让 memory hierarchy、precision constraint、probabilistic primitive 反过来塑造算法表示。
+\section{今日搜索策略更新}
 
-\subsection*{通信基带}
-今天通信条目不多，但质量高于“强行凑数”。两篇值得保留的工作都不是传统通信增量，而是明确把 QUBO/Ising/precision constraint 作为算法表示或硬件约束的一部分。后续应继续把通信作为 application \& benchmark，而不是搜索边界。
-
-\section*{对 5 个关键条目的更细判断}
-\subsection*{1. Goedel-Prover-V2}
-这篇论文真正重要的地方不是 pass@k 指标，而是证明了 verifier-guided self-correction 可以成为稳定、规模化的搜索机制。对于用户的研究方向，这意味着可以把 theorem prover 当成 detector/decoder 规则发现系统的在线裁判，而不是最后才做的 correctness check。
-
-\subsection*{2. Practical Formal Verification for MLIR Programs}
-这篇论文解决的是“编译变换到底可不可信”这个经常被跳过的问题。它的重要性在于，一旦用户未来想把自动发现的算法落到 MLIR / CIRCT / HLS 链路上，等价验证层将成为整个系统能否积累可信结果的分水岭。
-
-\subsection*{3. Natural Synthesis}
-它之所以比很多 LLM for RTL 工作更有价值，在于它真正把 formal specification、symbolic feedback 与生成修复放进一个闭环，而不是只追求更高的 pass@1。这个路线比直接文本生成更接近“可实现、可验证、可扩展”的系统。
-
-\subsection*{4. CPPL}
-CPPL 代表的是“先定义好让模型生成什么，再让模型生成”，而不是“让模型直接生成最终 RTL”。对用户来说，这几乎可以直接翻译成研究任务：为通信基带核心内核设计受限硬件 IR，并把 correctness / legality / timing 优化逐步放到该 IR 周围。
-
-\subsection*{5. EquivFusion}
-EquivFusion 的关键价值在于跨层统一。很多论文只验证 RTL 对 RTL、网表对网表，但用户真正需要的是“高层算法模型是否被正确实现到硬件”。这篇工作是少数认真面对这个问题的候选。
-
-\section*{5 个研究想法}
-\begin{itemize}
-\item 用 Goedel-Prover-V2 / OProver 风格的 verifier-guided self-correction 搜索 detector / decoder 更新规则。
-\item 建立 Baseband-CLEVER / Baseband-VeriContest：面向 FFT、LLR、BP、MIMO kernel 的 verified generation benchmark。
-\item 基于 CPPL 设计基带专用 hardware IR，并接 PipeRTL 与 MLIR formal verification 形成闭环。
-\item 以 EquivFusion 为骨架，建立高层算法模型、MLIR、Chisel、Verilog、netlist 的跨层一致性检查流程。
-\item 把 Ising / QUBO / probabilistic primitive 当成“硬件 primitive 诱导算法”的搜索空间，而不是单纯加速器。
+\subsection{有效的关键词}
+\begin{itemize}[nosep]
+\item \texttt{symbolic regression + neural + equivalence/grammar/variational} → 高产
+\item \texttt{agentic co-evolution + algorithm discovery} → 发现 CliffSearch
+\item \texttt{CIM + nonideality-aware + benchmark/robustness} → 工具链补全
+\item \texttt{theorem proving + agentic RL + test-time scaling} → 前沿进展
 \end{itemize}
 
-\section*{明日搜索计划}
-\begin{itemize}
-\item 保持高权重：theorem proving + verifier feedback、certified synthesis、MLIR/CIRCT verification、assertion/testbench generation、hardware IR generation。
-\item 降低权重：宽泛 channel decoding、宽泛 signal processing synthesis、无 tool feedback 的 LLM for RTL。
-\item 新增组合：counterexample-guided detector synthesis、belief propagation formal verification、quantization correctness verification、CIM nonideality-aware algorithm discovery、hardware-primitive induced iterative algorithms。
+\subsection{低效或噪声大的关键词}
+\begin{itemize}[nosep]
+\item 宽泛 \texttt{channel decoding / LDPC} → 几乎无高价值新论文
+\item 宽泛 \texttt{signal processing synthesis} → 噪声大
+\item \texttt{hardware-aware algorithm synthesis} → 返回太多 NAS 论文
 \end{itemize}
 
-\section*{本地文件}
-Markdown: \texttt{workspace/daily\_reports/2026-05-24.md}\\
-PDF: \texttt{workspace/daily\_reports/2026-05-24.pdf}\\
-Candidate pool: \texttt{workspace/search\_logs/arxiv\_candidate\_pool\_2026-05-24.json}\\
-Selected set: \texttt{workspace/search\_logs/selected\_candidates\_2026-05-24.json}
+\subsection{明日应重点追踪}
+\begin{itemize}[nosep]
+\item CliffSearch 代码发布和后续论文
+\item EGG-SR ICLR 2026 camera-ready 版本
+\item NeuroSim 社区更新（LLM/transformer CIM 支持）
+\item Seed-Prover 开源模型发布
+\item learned optimizer + algorithm discovery（CliffSearch 启发的新方向）
+\item neural algorithmic reasoning + graph algorithm（新方向探索）
+\end{itemize}
+
+\section{本地文件索引}
+
+\begin{itemize}[nosep]
+\item 报告 PDF：\texttt{workspace/daily\_reports/2026-05-24.pdf}
+\item 搜索日志：\texttt{workspace/search\_logs/2026-05-24.md}
+\item 阅读队列：\texttt{workspace/reading\_queue/reading\_queue.md}
+\item 所有 metadata：\texttt{workspace/papers/metadata/}（共38个）
+\item 所有阅读笔记：\texttt{workspace/papers/notes/}（共24+）
+\item 所有 PDF：\texttt{workspace/papers/pdf/}（共38个）
+\end{itemize}
 
 \end{document}

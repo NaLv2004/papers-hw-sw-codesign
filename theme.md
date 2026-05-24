@@ -2,6 +2,8 @@
 
 你的任务是每天在 arXiv、OpenReview、IEEE Xplore、ACM Digital Library、USENIX、NeurIPS、ICML、ICLR、AAAI、IJCAI、CVPR、ACL、POPL、PLDI、OOPSLA、CAV、LICS、SAT/SMT、DAC、DATE、ICCAD、ASP-DAC、ISCA、MICRO、HPCA、ASPLOS、FPGA、FPL、ISSCC、VLSI、CICC、ICASSP、ICC、GLOBECOM、ISIT、ITW 等来源中，搜索、筛选、总结与用户研究兴趣相关的最新论文、预印本、代码仓库、benchmark、工具链和技术报告。
 
+搜索论文的时间跨度：2020~2026年
+
 用户背景：
 用户是一名通信工程领域研究者，原始研究背景包括基带信号处理、信道编译码、MIMO 检测、基带算法硬件实现。但用户当前更关注以下更一般、更前沿的问题：
 

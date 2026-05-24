@@ -1,0 +1,51 @@
+paper_id: 2026_ge_dpst_deep_unfolding_mimo_detection
+title: "Deep Unfolding for MIMO Signal Detection"
+authors:
+  - Hangli Ge
+  - Noboru Koshizuka
+institutions:
+  - University of Tokyo
+year: 2025
+date_found: 2026-05-24
+date_published_or_updated: 2025-07-24
+source: arXiv
+venue: preprint
+url: https://arxiv.org/abs/2507.21152
+pdf_path: workspace/papers/pdf/2026_arXiv_Ge_DPST_DeepUnfoldingMIMODetection.pdf
+doi:
+arxiv_id: "2507.21152"
+code_url:
+project_url:
+tags:
+  - MIMO-detection
+  - deep-unfolding
+  - signal-processing-kernel
+recommendation_level: B
+status: new
+main_topic: baseband-benchmark
+secondary_topics:
+  - deep-unfolding
+keywords:
+  - MIMO detection
+  - deep unfolding
+  - Wirtinger calculus
+  - complex domain
+  - DPST
+one_sentence_summary: "提出 DPST (Dynamic Partially Shrinkage Thresholding)，在复数域用 Wirtinger 微积分进行深度展开 MIMO 检测，少量可训练参数达到接近 ML 的 BER 性能。"
+technical_core: "关键创新是在复数域（而非实数域）进行深度展开，使用 Wirtinger calculus 保持复信号的代数结构。DPST 使用动态部分收缩阈值，可训练参数少、训练简单。"
+what_is_discovered_or_generated: "提出新的深度展开 MIMO 检测器结构，在复域操作，性能接近 ML 但复杂度远低。"
+symbolic_or_proof_component: "深度展开提供了可解释的迭代结构（每层对应一次迭代），但无形式化 correctness 保证。"
+hardware_component: 无
+cim_pim_component: 无
+communication_relevance: "直接面向 MIMO 检测，是通信基带核心场景。方法可与其他迭代检测器（AMP/OAMP/EP）对比。"
+why_relevant_to_user: "它展示了深度展开在 MIMO 检测中的最新进展，但作为纯通信论文，方法论迁移价值有限——主要价值在于作为算法发现系统的 baseline/benchmark。"
+possible_research_use: "将 DPST 作为 learned detector baseline，与自动发现的检测规则对比。"
+limitations: "方法论创新有限（深度展开是成熟技术）；无硬件实现；无对检测规则可解释性的深入分析。"
+related_existing_papers:
+  - 2026_grimaldi_physics_inspired_probabilistic_computing_xl_mimo
+  - 2026_hashemi_qubo_mimo_detection_hardware_precision
+relation: shares_benchmark_with
+duplicate_of:
+version_notes:
+download_status: downloaded
+legal_access_note:

@@ -1,0 +1,52 @@
+paper_id: 2026_yu_fepysr_neural_feature_extraction_symbolic_regression
+title: "FePySR: A Neural Feature Extraction Framework for Efficient and Scalable Symbolic Regression"
+authors:
+  - Zhiming Yu
+  - Wangtao Lu
+  - Xin Lai
+institutions:
+  - Zhejiang University
+  - Tampere University
+year: 2026
+date_found: 2026-05-24
+date_published_or_updated: 2026-05-12
+source: arXiv
+venue: preprint
+url: https://arxiv.org/abs/2605.12704
+pdf_path: workspace/papers/pdf/2026_arXiv_FePySR_NeuralFeatureExtractionSR.pdf
+doi:
+arxiv_id: "2605.12704"
+code_url: https://github.com/laixn/FePySR
+project_url:
+tags:
+  - algorithm-discovery
+  - symbolic-regression
+  - equation-discovery
+recommendation_level: A
+status: new
+main_topic: algorithm-discovery
+secondary_topics:
+  - symbolic-regression
+keywords:
+  - symbolic regression
+  - feature extraction
+  - neural network
+  - expression tree
+one_sentence_summary: "两阶段 SR 框架：异质神经网络提取候选特征（FMN），PySR 在精炼特征空间中进行结构优化，75 个高复杂方程中恢复 36 个。"
+technical_core: "核心创新是 Feature Mapping Network (FMN)——受 EQL 启发的异质神经网络，从观测数据中提取非线性有效特征，将高复杂度表达式树简化为更浅的结构，降低下游 SR 搜索空间。"
+what_is_discovered_or_generated: "在 75 个高复杂合成方程中恢复 36 个（SOTA 方法无法恢复）；在生物系统 ODE 中 PySR 恢复 0/100 的情况下，FePySR 恢复 24/100。"
+symbolic_or_proof_component: "FMN 提供可解释的特征提取，输出的是具体数学特征而非黑盒向量。"
+hardware_component: 无
+cim_pim_component: 无
+communication_relevance: "特征提取+符号搜索的两阶段模式可用于通信算法发现：先用神经网络识别信道/信号中的关键非线性特征，再在特征空间中搜索检测/译码规则。"
+why_relevant_to_user: "它解决了 SR 在高维度下的可扩展性问题，这种'先降低搜索空间复杂度再搜索'的思路对所有算法发现任务都有启发。"
+possible_research_use: "用 FMN 从信道观测中提取关键非线性特征，再在特征空间中搜索 detector 更新规则。"
+limitations: "FMN 的特征提取质量依赖于训练数据分布；复杂特征的组合仍可能超出 FMN 的表示能力。"
+related_existing_papers:
+  - 2026_basiri_autosindy_automated_basis_function_generation
+  - 2026_liu_eggsr_symbolic_equivalence_symbolic_regression
+relation: could_be_combined_with
+duplicate_of:
+version_notes:
+download_status: downloaded
+legal_access_note:

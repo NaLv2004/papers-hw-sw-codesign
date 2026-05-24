@@ -5,6 +5,8 @@
 - 2026_arXiv_EmilyTucker_PracticalFormalVerificationMLIR
 - 2026_arXiv_Schmitt_NaturalSynthesisOutperformingReactiveSynthesisTo
 - 2026_arXiv_Zhu_EquivfusionUnifyingHardwareEquivalenceCheckingFr
+- 2026_mroueh_cliffsearch_agentic_coevolution_algorithm_discovery [NEW]
+- 2026_liu_eggsr_symbolic_equivalence_symbolic_regression [NEW]
 
 ## A
 - 2025_OpenReview_KangIlLee_TestTimeTransduction
@@ -22,6 +24,14 @@
 - 2026_arXiv_Fu_ChatsvaBridgingSvaGenerationForHardwareVerificat
 - 2026_arXiv_Wu_QimengCodevSvaTrainingSpecializedLlmsForHardware
 - 2026_arXiv_Kan_InteractionTreeSemanticsForRiscVBridgingCompiler
+- 2026_wang_dvisr_deep_variational_inference_symbolic_regression [NEW]
+- 2026_lgf_neuro_symbolic_ode_discovery_latent_grammar_flow [NEW]
+- 2026_basiri_autosindy_automated_basis_function_generation [NEW]
+- 2026_yu_fepysr_neural_feature_extraction_symbolic_regression [NEW]
+- 2026_read_neurosim_v1.5_cim_benchmarking [NEW]
+- 2026_seedprover_1.5_agentic_rl_theorem_proving [NEW]
+- 2026_chung_hdc_robustness_hardware_nonidealities [NEW]
+- 2026_liu_foundation_models_scientific_discovery_survey [NEW]
 
 ## B
 - 2025_arXiv_AliRizvi_PIMFW
@@ -31,5 +41,7 @@
 - 2026_arXiv_Eryilmaz_ChipcraftbrainValidationFirstRtlGenerationViaMul
 - 2026_arXiv_Grimaldi_PhysicsInspiredProbabilisticComputingForExtremel
 - 2026_arXiv_Hashemi_PerformanceOfQuboFormulatedMimoDetectionUnderHar
+- 2026_ge_dpst_deep_unfolding_mimo_detection [NEW]
+- 2026_qin_swim_cim_reliability [NEW]
 
 ## C
