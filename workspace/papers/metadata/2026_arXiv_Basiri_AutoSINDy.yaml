@@ -1,0 +1,52 @@
+paper_id: 2026_basiri_autosindy_automated_basis_function_generation
+title: "AutoSINDy: Discovery of Nonlinear Dynamics with Automated Basis Function Generation"
+authors:
+  - Mohammad Amin Basiri
+  - Charles Nicholson
+institutions:
+  - University of Oklahoma
+year: 2026
+date_found: 2026-05-24
+date_published_or_updated: 2026-05-12
+source: arXiv
+venue: preprint
+url: https://arxiv.org/abs/2605.09696
+pdf_path: workspace/papers/pdf/2026_arXiv_AutoSINDy_DiscoveryNonlinearDynamics.pdf
+doi:
+arxiv_id: "2605.09696"
+code_url:
+project_url:
+tags:
+  - algorithm-discovery
+  - symbolic-regression
+  - equation-discovery
+recommendation_level: A
+status: new
+main_topic: algorithm-discovery
+secondary_topics:
+  - symbolic-regression
+  - equation-discovery
+keywords:
+  - SINDy
+  - PySR
+  - sparse identification
+  - basis function generation
+  - equation discovery
+one_sentence_summary: "将 PySR 符号回归与 SINDy 稀疏识别结合，自动从数据中发现非线性动力学方程，无需预定义基函数库，92.8% 的真值恢复率。"
+technical_core: "三阶段流程：(1) PySR 在 bootstrap 数据子集上发现候选函数形式；(2) curation pipeline 通过 collinearity analysis (VIF) 分解、扩展、过滤表达式；(3) SINDy 从定制库中识别稀疏控制方程。核心洞见：符号回归不需要解决完整发现问题，只需高效生成候选函数形式。"
+what_is_discovered_or_generated: "在无先验领域知识的情况下，自动发现非线性动力学系统的控制方程，92.8% 的试验恢复真值方程。"
+symbolic_or_proof_component: "PySR 提供符号搜索，SINDy 提供稀疏结构选择，curation 提供统计驱动的特征筛选。"
+hardware_component: 无
+cim_pim_component: 无
+communication_relevance: "Discovery-then-Solve 框架可迁移到通信算法发现：先用符号回归探索可能的检测/译码规则候选，再用稀疏选择确定最小有效规则集。"
+why_relevant_to_user: "它成功将符号回归的探索能力与稀疏回归的鲁棒性解耦，这种'结构发现-稀疏选择'分离的设计模式可直接启发通信算法自动发现系统。"
+possible_research_use: "用 PySR 发现 detector/decoder 候选更新规则，用 sparse selection 确定有效规则组合。"
+limitations: "当前聚焦于低维 ODE 系统；扩展到高维 PDE 和离散迭代算法仍需工作。"
+related_existing_papers:
+  - 2026_liu_eggsr_symbolic_equivalence_symbolic_regression
+  - 2026_wang_dvisr_deep_variational_inference_symbolic_regression
+relation: could_be_combined_with
+duplicate_of:
+version_notes:
+download_status: downloaded
+legal_access_note:

@@ -1,0 +1,50 @@
+paper_id: 2026_lgf_neuro_symbolic_ode_discovery_latent_grammar_flow
+title: "Neuro-Symbolic ODE Discovery with Latent Grammar Flow"
+authors:
+  - (LGF team)
+institutions: []
+year: 2026
+date_found: 2026-05-24
+date_published_or_updated: 2026-04
+source: arXiv
+venue: preprint
+url: https://arxiv.org/abs/2604.16232
+pdf_path: workspace/papers/pdf/2026_arXiv_LatentGrammarFlow_NeuroSymbolicODEDiscovery.pdf
+doi:
+arxiv_id: "2604.16232"
+code_url:
+project_url:
+tags:
+  - algorithm-discovery
+  - neural-symbolic
+  - equation-discovery
+  - symbolic-regression
+recommendation_level: A
+status: new
+main_topic: algorithm-discovery
+secondary_topics:
+  - neural-symbolic
+  - equation-discovery
+keywords:
+  - ODE discovery
+  - grammar-based generation
+  - discrete flow model
+  - neuro-symbolic
+one_sentence_summary: "将 ODE 嵌入到基于语法的离散隐空间，用离散流模型进行递归候选生成，领域约束作为条件预测器引导搜索。"
+technical_core: "核心是将 ODE 表达式编码为 grammar-based 的离散隐变量，然后训练 discrete flow model 在该空间中进行条件生成。领域知识（如守恒律、对称性）作为 conditional predictor 融入生成过程。"
+what_is_discovered_or_generated: "在物理/动力系统场景中发现符合领域约束的 ODE 表达式。"
+symbolic_or_proof_component: "grammar 提供严格的语法约束，确保生成的是合法数学表达式；领域约束（守恒律等）提供语义层面的符号约束。"
+hardware_component: 无
+cim_pim_component: 无
+communication_relevance: "grammar-based 生成方法特别适合生成符合特定结构约束的 detector/decoder 更新规则（如消息传递格式、因子图结构）。"
+why_relevant_to_user: "它将 neural generative model 和 symbolic grammar 结合的方式，是 neural-symbolic algorithm discovery 的典范架构。"
+possible_research_use: "为基带算法定义 grammar（如允许的操作：矩阵乘、非线性激活、归一化），用 latent flow model 在 grammar 空间中搜索新算法结构。"
+limitations: "grammar 设计需要领域专业知识；扩展到高维系统能力待验证。"
+related_existing_papers:
+  - 2026_wang_dvisr_deep_variational_inference_symbolic_regression
+  - 2026_liu_eggsr_symbolic_equivalence_symbolic_regression
+relation: uses_same_method_as
+duplicate_of:
+version_notes:
+download_status: downloaded
+legal_access_note:

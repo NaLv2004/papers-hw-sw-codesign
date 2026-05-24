@@ -1,0 +1,47 @@
+paper_id: 2026_wang_dvisr_deep_variational_inference_symbolic_regression
+title: "DVISR: Deep Variational Inference Symbolic Regression"
+authors:
+  - (DVISR team)
+institutions: []
+year: 2026
+date_found: 2026-05-24
+date_published_or_updated: 2026-05
+source: arXiv
+venue: preprint
+url: https://arxiv.org/abs/2605.01067
+pdf_path: workspace/papers/pdf/2026_arXiv_Wang_DVISR_DeepVariationalInferenceSymbolicRegression.pdf
+doi:
+arxiv_id: "2605.01067"
+code_url:
+project_url:
+tags:
+  - algorithm-discovery
+  - symbolic-regression
+  - equation-discovery
+recommendation_level: A
+status: new
+main_topic: algorithm-discovery
+secondary_topics:
+  - symbolic-regression
+keywords:
+  - symbolic regression
+  - variational inference
+  - Bayesian
+  - uncertainty quantification
+one_sentence_summary: "将深度符号回归扩展为贝叶斯框架，对表达式树和常数同时进行变分推断，提供完整的后验不确定性量化。"
+technical_core: "在 Deep Symbolic Regression 基础上引入变分推断：不仅搜索最优表达式，还估计表达式结构和常数的后验分布，使 SR 输出附带置信度。"
+what_is_discovered_or_generated: "提供带不确定性的符号模型，能够区分'数据明确支持的结构'和'多个候选结构均可能'的情况。"
+symbolic_or_proof_component: "贝叶斯框架提供概率化（而非形式化）的可靠性度量。"
+hardware_component: 无
+cim_pim_component: 无
+communication_relevance: "在通信算法发现中，不确定性量化非常关键：可以帮助判断 detector/decoder 规则是'在各种信道条件下可靠'还是'只在特定 SNR 有效'。"
+why_relevant_to_user: "它是符号回归从点估计走向不确定性感知的重要一步，对需要可靠性保证的通信场景特别有价值。"
+possible_research_use: "用 DVISR 搜索 detector 更新规则，同时输出规则的置信区间，指导后续 formal verification 的优先级。"
+limitations: "变分推断的计算开销较大；对高维问题的扩展性待验证。"
+related_existing_papers:
+  - 2026_liu_eggsr_symbolic_equivalence_symbolic_regression
+relation: extends
+duplicate_of:
+version_notes:
+download_status: downloaded
+legal_access_note:

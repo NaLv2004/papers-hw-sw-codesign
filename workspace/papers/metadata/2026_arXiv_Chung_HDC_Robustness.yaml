@@ -1,0 +1,55 @@
+paper_id: 2026_chung_hdc_robustness_hardware_nonidealities
+title: "Robust Reasoning and Learning with Brain-Inspired Representations under Hardware-Induced Nonlinearities"
+authors:
+  - William Youngwoo Chung
+  - Hamza Errahmouni Barkam
+  - Tamoghno Das
+  - Mohsen Imani
+institutions:
+  - University of California, Irvine
+year: 2025
+date_found: 2026-05-24
+date_published_or_updated: 2026-04-13
+source: GLSVLSI 2025 / arXiv
+venue: GLSVLSI 2025
+url: https://arxiv.org/abs/2604.12079
+pdf_path: workspace/papers/pdf/2026_arXiv_Chung_HDC_Robustness_HardwareNonidealities.pdf
+doi: "10.1145/3716368.3735241"
+arxiv_id: "2604.12079"
+code_url:
+project_url:
+tags:
+  - CIM-PIM
+  - analog-computing
+  - nonideality-aware
+  - neural-symbolic
+recommendation_level: A
+status: new
+main_topic: hardware-algorithm-codesign
+secondary_topics:
+  - CIM-PIM
+  - nonideality-aware
+keywords:
+  - hyperdimensional computing
+  - compute-in-memory
+  - hardware-aware optimization
+  - symbolic reasoning
+  - FeFET
+one_sentence_summary: "基于超维计算（HDC）的硬件感知优化框架，将编码形式化为最小化理想核与硬件约束核之间 Frobenius 范数的优化问题，在严重硬件扰动下保持 84% 准确率（48% 提升）。"
+technical_core: "将 HDC 编码形式化为优化问题：min ||K_ideal - K_hardware||_F。联合优化策略进行端到端超向量校准。特别重要的是：在依赖精确 variable-binding 的图推理 HDC（RelHD）中，该优化对保持推理可解释性和可判定性至关重要。"
+what_is_discovered_or_generated: "硬件感知优化使 HDC 在 CIM 非理想性下保持符号推理能力——不仅保持分类准确率，还保持图推理的语义正确性。在 RelHD (Cora) 上实现 5.4x 准确率提升。"
+symbolic_or_proof_component: "HDC 本身就是一种神经符号范式：variable-binding 提供显式的符号推理机制，优化框架保护这些符号操作免受硬件噪声破坏。"
+hardware_component: "面向 FeFET-based CIM crossbar，建模了模拟非理想性对相似度计算的影响。"
+cim_pim_component: "CIM crossbar 中的非线性失真、噪声和精度约束是核心问题。"
+communication_relevance: "HDC 的 variable-binding 推理机制与 belief propagation 中的消息传递有结构相似性——都依赖精确的符号/向量操作。该优化框架可直接启发 CIM 上 belief propagation 的鲁棒实现。"
+why_relevant_to_user: "这是少数将'硬件非理想性'与'保持符号推理能力'直接联系起来的工作，恰好位于用户关心的 neural-symbolic + CIM 交叉点上。"
+possible_research_use: "用类似优化框架保护 CIM 上 belief propagation / message passing 的语义正确性。"
+limitations: "当前仅验证了 HDC 分类和图推理；扩展到更复杂的迭代算法（如 BP、AMP）需要额外工作。"
+related_existing_papers:
+  - 2025_rizvi_pimfw
+  - 2026_read_neurosim_v1.5_cim_benchmarking
+relation: could_be_combined_with
+duplicate_of:
+version_notes:
+download_status: downloaded
+legal_access_note:

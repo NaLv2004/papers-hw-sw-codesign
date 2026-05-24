@@ -1,0 +1,51 @@
+paper_id: 2026_seedprover_1.5_agentic_rl_theorem_proving
+title: "Seed-Prover 1.5: Mastering Undergraduate-Level Theorem Proving via Learning from Experience"
+authors:
+  - ByteDance Seed AI4Math team
+institutions:
+  - ByteDance
+year: 2026
+date_found: 2026-05-24
+date_published_or_updated: 2025-12-19
+source: arXiv
+venue: preprint
+url: https://arxiv.org/abs/2512.17260
+pdf_path: workspace/papers/pdf/2026_arXiv_SeedProver1.5_UndergraduateTheoremProving.pdf
+doi:
+arxiv_id: "2512.17260"
+code_url: https://github.com/ByteDance-Seed/Seed-Prover
+project_url: https://github.com/ByteDance-Seed/Seed-Prover
+tags:
+  - theorem-proving
+  - neural-symbolic
+  - formal-methods
+recommendation_level: A
+status: new
+main_topic: theorem-proving
+secondary_topics:
+  - neural-symbolic
+  - formal-methods
+keywords:
+  - formal theorem proving
+  - Lean
+  - agentic RL
+  - test-time scaling
+  - sketch model
+one_sentence_summary: "通过大规模 agentic RL 训练的形式定理证明模型，sketch model 桥接自然语言与形式证明，88% PutnamBench、11/12 Putnam 2025 题目。"
+technical_core: "(1) 在集成 Lean 和多种工具的环境中通过大规模 RL 训练 agentic prover；(2) 用 Rubric RL 训练 sketch model 将自然语言证明转化为 Lean sketches；(3) test-time scaling workflow：sketch model 层次分解问题，agentic prover 并行求解子问题。"
+what_is_discovered_or_generated: "证明了 agentic proving + experiential learning 是大规模形式定理证明的可扩展路径，用比 AlphaProof 小得多的计算预算取得更好成绩。"
+symbolic_or_proof_component: "完全基于 Lean 4 形式证明，提供 fully verifiable environment with ground-truth feedback。"
+hardware_component: 无
+cim_pim_component: 无
+communication_relevance: "agentic proving + verifier feedback 的方法可直接迁移到通信算法的形式化验证：将 detector/decoder 的正确性、收敛性写成 Lean 定理，用 agentic prover 自动证明。"
+why_relevant_to_user: "它展示了如何用 RL + verifier feedback 训练能自我改进的证明智能体，这对构建 proof-guided algorithm discovery 系统有直接启发。"
+possible_research_use: "构建 baseband algorithm proof benchmark，用 agentic prover 自动证明 detector/decoder 的收敛性和 BER 上界。"
+limitations: "仍主要面向纯数学定理，向数值算法和硬件实现的扩展尚未开始。"
+related_existing_papers:
+  - 2025_lin_goedel_prover_v2
+  - 2026_ma_oprover
+relation: extends
+duplicate_of:
+version_notes:
+download_status: downloaded
+legal_access_note:
