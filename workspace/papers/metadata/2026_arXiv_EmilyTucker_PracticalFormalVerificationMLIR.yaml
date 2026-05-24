@@ -1,0 +1,55 @@
+paper_id: 2026_tucker_practical_formal_verification_mlir
+title: Practical Formal Verification for MLIR Programs
+authors:
+  - Emily Tucker
+  - Louis-Noel Pouchet
+  - Erika Hunhoff
+  - Stephen Neuendorffer
+  - Erwei Wang
+institutions: []
+year: 2026
+date_found: 2026-05-24
+date_published_or_updated: 2026-05-01
+source: arXiv
+venue: arXiv
+url: https://arxiv.org/abs/2605.01124
+pdf_path: ""
+supplement_path: ""
+doi: ""
+arxiv_id: "2605.01124"
+openreview_id: ""
+code_url: ""
+project_url: ""
+tags:
+  - formal-methods
+  - verified-generation
+  - MLIR-CIRCT
+  - hardware-verification
+recommendation_level: S
+status: skimmed
+main_topic: formal-methods
+secondary_topics:
+  - MLIR-CIRCT
+  - hardware-verification
+keywords:
+  - MLIR
+  - equivalence checking
+  - concrete-symbolic interpretation
+  - compiler verification
+one_sentence_summary: 这是把 MLIR 变换正确性拉进正式验证闭环的高价值工作，直接触达“可验证硬件/程序生成”的基础设施层。
+technical_core: 混合 concrete-symbolic 解释做语义等价性检查，对实现语法、schedule、storage 细节大体无关。
+what_is_discovered_or_generated: 不是生成算法，而是验证优化/变换后程序与原程序的语义等价性。
+symbolic_or_proof_component: 显式形式化等价验证。
+hardware_component: 覆盖 AMD MLIR-AIR、MLIR-AIE 与 mlir-opt 工具链。
+cim_pim_component: 无直接 CIM/PIM，但适合未来硬件编译验证。
+communication_relevance: 可迁移到 baseband kernel lowering、定点化、loop transform 和 schedule transform 的正确性验证。
+why_relevant_to_user: 用户若要构建“发现算法并落到硬件”的系统，必须有 MLIR/CIRCT 层验证器；这篇论文就是关键底座。
+possible_research_use: 为通信/信号处理 DSL 建立变换等价验证，连接 synthesis 与 proof。
+limitations: 当前支持的 MLIR 子集有限；更复杂数值误差和近似变换仍未完全覆盖。
+related_existing_papers:
+  - 2026_yin_cppl
+  - 2026_yin_pipertl
+duplicate_of: ""
+version_notes: New 2026 preprint; especially relevant for MLIR/CIRCT-backed hardware flows.
+download_status: PDF not downloaded: environment network restricted
+legal_access_note: Official arXiv page available; shell network restrictions blocked direct PDF fetch.

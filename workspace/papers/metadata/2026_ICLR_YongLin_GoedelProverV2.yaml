@@ -1,0 +1,78 @@
+paper_id: 2025_lin_goedel_prover_v2
+title: Goedel-Prover-V2: Scaling Formal Theorem Proving with Scaffolded Data Synthesis and Self-Correction
+authors:
+  - Yong Lin
+  - Shange Tang
+  - Bohan Lyu
+  - Ziran Yang
+  - Jui-Hui Chung
+  - Haoyu Zhao
+  - Lai Jiang
+  - Yihan Geng
+  - Jiawei Ge
+  - Jingruo Sun
+  - Jiayun Wu
+  - Jiri Gesi
+  - Ximing Lu
+  - David Acuna
+  - Kaiyu Yang
+  - Hongzhou Lin
+  - Yejin Choi
+  - Danqi Chen
+  - Sanjeev Arora
+  - Chi Jin
+institutions:
+  - Princeton University
+  - Tsinghua University
+  - NVIDIA
+  - Stanford University
+  - Meta FAIR
+  - Amazon
+  - Shanghai Jiao Tong University
+  - Peking University
+year: 2025
+date_found: 2026-05-24
+date_published_or_updated: 2026-05-10
+source: OpenReview
+venue: ICLR 2026
+url: https://openreview.net/forum?id=j4C0nALrgK
+pdf_path: ""
+supplement_path: ""
+doi: ""
+arxiv_id: "2508.03613"
+openreview_id: j4C0nALrgK
+code_url: https://github.com/Goedel-LM/Goedel-Prover-V2
+project_url: https://blog.goedel-prover.com/
+tags:
+  - theorem-proving
+  - formal-methods
+  - neural-symbolic
+  - AI-for-science
+recommendation_level: S
+status: skimmed
+main_topic: theorem-proving
+secondary_topics:
+  - neural-symbolic
+  - formal-methods
+keywords:
+  - Lean
+  - self-correction
+  - verifier feedback
+  - formal proof generation
+one_sentence_summary: 用 Lean 编译器反馈驱动自纠错的开源定理证明模型，为 proof-guided synthesis 和可验证算法发现提供了强基座。
+technical_core: scaffolded data synthesis + verifier-guided self-correction + model averaging
+what_is_discovered_or_generated: 自动生成形式化证明，并在编译反馈下迭代修正证明轨迹。
+symbolic_or_proof_component: 直接以 Lean 形式化证明为目标，编译器反馈进入生成闭环。
+hardware_component: 无直接硬件组件。
+cim_pim_component: 无。
+communication_relevance: 可迁移到通信算法的 proof obligation 构造、正确性约束和白盒推导。
+why_relevant_to_user: 它证明了“验证器反馈驱动的搜索”在复杂形式化空间中有效，是 theorem-guided algorithm discovery 的关键积木。
+possible_research_use: 结合通信/信号处理 DSL、SMT 或 Lean 规格，做 proof-guided detector/decoder synthesis。
+limitations: 主要验证对象仍是数学证明而非数值算法；缺少与硬件/编译 IR 的直接耦合。
+related_existing_papers:
+  - 2025_lee_program_synthesis_test_time_transduction
+  - 2025_thakur_clever_verified_code_generation
+duplicate_of: ""
+version_notes: ICLR 2026 conference version; arXiv preprint available.
+download_status: PDF not downloaded: environment network restricted
+legal_access_note: Official OpenReview and arXiv pages are reachable via browsing, but the current shell environment cannot fetch remote files.

@@ -1,0 +1,59 @@
+paper_id: 2026_yin_pipertl
+title: PipeRTL: Timing-Aware Pipeline Optimization at IR-Level for RTL Generation
+authors:
+  - Shuo Yin
+  - Fangzhou Liu
+  - Lancheng Zou
+  - Rongliang Fu
+  - Wenqian Zhao
+  - Chen Bai
+  - Tsung-Yi Ho
+  - Yuan Xie
+  - Bei Yu
+institutions: []
+year: 2026
+date_found: 2026-05-24
+date_published_or_updated: 2026-05-03
+source: arXiv
+venue: arXiv
+url: https://arxiv.org/abs/2605.01836
+pdf_path: ""
+supplement_path: ""
+doi: ""
+arxiv_id: "2605.01836"
+openreview_id: ""
+code_url: ""
+project_url: ""
+tags:
+  - EDA
+  - RTL-generation
+  - MLIR-CIRCT
+  - differentiable-hardware-cost
+recommendation_level: A
+status: skimmed
+main_topic: EDA
+secondary_topics:
+  - RTL-generation
+  - MLIR-CIRCT
+keywords:
+  - timing predictor
+  - min-cost flow
+  - pipeline optimization
+  - CIRCT
+one_sentence_summary: 把 pipeline relocation 前移到 IR 层，并用 learned timing predictor + min-cost flow 做全局优化，是编译器驱动硬件生成的重要信号。
+technical_core: 显式寄存器迁移合法性 + learned timing model + timing-constrained global min-cost flow
+what_is_discovered_or_generated: 生成更优的 pipeline 结构，而非仅生成 RTL 文本。
+symbolic_or_proof_component: 无形式化证明，但有明确约束优化结构。
+hardware_component: 直接作用于 CIRCT 硬件编译流，并报告 delay/power/area 改善。
+cim_pim_component: 无。
+communication_relevance: 适合基带流水线、电路级迭代 kernel、低时延数据流设计。
+why_relevant_to_user: 它说明 IR 层结构仍可承载后端意义重大的优化，这对“算法-编译-硬件联合搜索”很关键。
+possible_research_use: 将 detector/decoder 数据流和迭代拓扑映射到 IR，在 pipeline/latency 约束下联动搜索。
+limitations: 仍以给定结构优化为主，还没有反向生成新算法。
+related_existing_papers:
+  - 2026_tucker_practical_formal_verification_mlir
+  - 2026_yin_cppl
+duplicate_of: ""
+version_notes: 2026 preprint focused on IR-level hardware compiler optimization.
+download_status: PDF not downloaded: environment network restricted
+legal_access_note: Official arXiv metadata preserved; direct file fetch unavailable in shell.

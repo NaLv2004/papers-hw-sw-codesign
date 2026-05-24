@@ -1,0 +1,51 @@
+paper_id: 2025_rizvi_pim_fw
+title: "PIM-FW: Hardware-Software Co-Design of All-pairs Shortest Paths in DRAM"
+authors:
+  - Ali Rizvi
+  - unknown
+institutions: []
+year: 2025
+date_found: 2026-05-24
+date_published_or_updated: 2025-12-22
+source: arXiv
+venue: arXiv
+url: https://arxiv.org/abs/2512.18158
+pdf_path: ""
+supplement_path: ""
+doi: ""
+arxiv_id: "2512.18158"
+openreview_id: ""
+code_url: ""
+project_url: ""
+tags:
+  - hardware-algorithm-codesign
+  - CIM-PIM
+  - architecture-aware-algorithm
+  - DSE
+recommendation_level: B
+status: skimmed
+main_topic: hardware-algorithm-codesign
+secondary_topics:
+  - CIM-PIM
+  - architecture-aware-algorithm
+keywords:
+  - PIM
+  - DRAM
+  - dataflow
+  - APSP
+one_sentence_summary: 这是典型“硬件-数据流共设计算法映射”案例，虽非算法反向生成，但对存内/近存约束如何塑造计算流很有参考价值。
+technical_core: HBM3 上 blocked Floyd-Warshall 的 hybrid in-/near-memory architecture 与 interleaved mapping policy
+what_is_discovered_or_generated: 为特定图算法设计 PIM 架构与数据流。
+symbolic_or_proof_component: 无。
+hardware_component: 强，含 DRAM/PIM 数据流与能耗/性能指标。
+cim_pim_component: 核心是 PIM。
+communication_relevance: 可迁移到 factor graph inference、message passing、稀疏图算法的 memory-centric mapping。
+why_relevant_to_user: 它不是最终目标，但提供了“从存储结构出发改变算法执行形态”的具体实例。
+possible_research_use: 借鉴其 mapping/dataflow 思路，做 belief propagation 或 detector kernel 的 PIM 版本。
+limitations: 仍然是给定算法做硬件协同，不是从硬件 primitive 自动发现新迭代规则。
+related_existing_papers:
+  - 2026_yin_pipertl
+duplicate_of: ""
+version_notes: Recent preprint focused on PIM co-design for graph kernels.
+download_status: PDF not downloaded: environment network restricted
+legal_access_note: Official arXiv metadata inspected via browser; direct remote file fetch blocked in shell.

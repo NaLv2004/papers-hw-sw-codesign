@@ -1,0 +1,56 @@
+paper_id: 2025_zhao_pro_v
+title: "PRO-V: An Efficient Program Generation Multi-Agent System for Automatic RTL Verification"
+authors:
+  - Yujie Zhao
+  - Zhijing Wu
+  - Hejia Zhang
+  - Zhongming Yu
+  - Wentao Ni
+  - Chia-Tung Ho
+  - Haoxing Ren
+  - Jishen Zhao
+institutions: []
+year: 2025
+date_found: 2026-05-24
+date_published_or_updated: 2025-06-13
+source: arXiv
+venue: arXiv
+url: https://arxiv.org/abs/2506.12200
+pdf_path: ""
+supplement_path: ""
+doi: ""
+arxiv_id: "2506.12200"
+openreview_id: ""
+code_url: https://github.com/stable-lab/Pro-V
+project_url: ""
+tags:
+  - EDA
+  - hardware-verification
+  - LLM-agent
+recommendation_level: A
+status: skimmed
+main_topic: hardware-verification
+secondary_topics:
+  - EDA
+  - LLM-agent
+keywords:
+  - RTL verification
+  - multi-agent
+  - best-of-n
+  - judge agent
+one_sentence_summary: 把 testbench 生成、静态分析和 LLM-as-a-judge 结合到 RTL verification agent 中，是少数带验证反馈闭环的 LLM for EDA 工作。
+technical_core: best-of-n 采样 + 自动 prompt 生成 + 从编译器静态分析到自然语言反馈的 judge 框架
+what_is_discovered_or_generated: 自动生成 testbench 和验证流程，而不是只生成 RTL。
+symbolic_or_proof_component: 依赖编译/规则分析反馈，不是完整形式化证明。
+hardware_component: 面向 RTL verification 工作流。
+cim_pim_component: 无。
+communication_relevance: 可迁移到基带硬件实现的 testbench 自动生成和错误定位。
+why_relevant_to_user: 用户如果要做算法-硬件闭环系统，验证自动化是不可缺的一环，PRO-V 提供了比纯生成更扎实的范式。
+possible_research_use: 为 detector/decoder RTL 建立自动测试、突变验证和反例反馈循环。
+limitations: 验证对象主要是 testbench 质量和仿真准确性，尚未提供 formal correctness 级别保证。
+related_existing_papers:
+  - 2026_yin_cppl
+duplicate_of: ""
+version_notes: Public arXiv preprint with open-source repository.
+download_status: PDF not downloaded: environment network restricted
+legal_access_note: Official arXiv page and code repo accessible via browsing only.
